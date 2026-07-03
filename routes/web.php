@@ -1,7 +1,29 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::middleware('auth')->group(function(){
+    Route::get('/dashboard',[DashboardController::class,'index'])
+    ->name('dashboard');
+});
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth','role:superadmin|admin'])
+    ->group(function(){
+        Route::get('/dashboard',[AdminDashboardController::class,'index'])
+            ->name('dashboard');
+
+        Route::resource('users',[UserController::class]);
+        Route::resource('roles',[RoleController::class]);
+        Route::resource('permissions',[PermissionController::class]);
+    });
