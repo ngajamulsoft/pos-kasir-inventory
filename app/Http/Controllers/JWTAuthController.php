@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Tymon\JWTAuth\Exceptions\JWTException;
 use Tymon\JWTAuth\Facades\JWTAuth;
-
 class JWTAuthController extends Controller
 {
     public function Login(Request $request)
@@ -21,6 +20,10 @@ class JWTAuthController extends Controller
             return response()->json(['error'=>'could_not_create_token'],500);
         }
 
-        return response()->json(compact('token'));
+        return response()->json([
+            'access_token' => $token,
+            'token_type' => 'Bearer',
+            'expires_in' => JWTAuth::factory()->getTTL() * 60,
+        ]);
     }
 }

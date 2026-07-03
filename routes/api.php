@@ -8,5 +8,9 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-// menghandle register dan login
-Route::post('login',[JWTAuthController::class,'Login']);
+
+Route::prefix('v1')->group(function(){
+
+    // menghandle register dan login
+    Route::post('login',[JWTAuthController::class,'Login']);
+});
