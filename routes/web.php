@@ -18,12 +18,16 @@ Route::middleware('auth')->group(function(){
 
 Route::prefix('admin')
     ->name('admin.')
+    ->middleware(['auth','role:superadmin'])
+    ->group(function(){
+        Route::resource('users',UserController::class);
+        Route::resource('roles',RoleController::class);
+        Route::resource('permissions',PermissionController::class);
+    });
+Route::prefix('admin')
+    ->name('admin.')
     ->middleware(['auth','role:superadmin|admin'])
     ->group(function(){
         Route::get('/dashboard',[AdminDashboardController::class,'index'])
             ->name('dashboard');
-
-        Route::resource('users',[UserController::class]);
-        Route::resource('roles',[RoleController::class]);
-        Route::resource('permissions',[PermissionController::class]);
     });
