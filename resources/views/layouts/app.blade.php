@@ -7,6 +7,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Drora - Bootstrap Restaurant Admin Dashboard HTML Template</title>
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/img/logo.svg') }}">
@@ -18,7 +19,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
     
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
-
+    @livewireStyles
 </head>
 
 <body>
@@ -79,6 +80,9 @@
             <!-- row -->
 
             <div class="container-fluid">
+                @isset($slot)
+                    {{ $slot }}
+                @endisset
                 @yield('content')
             </div>
         </div>
@@ -134,6 +138,9 @@
     <script src="{{ asset('assets/plugins/d3v3/index.js') }}"></script>
     <script src="{{ asset('assets/plugins/topojson/topojson.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/datamaps/datamaps.world.min.js') }}"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @livewireScripts
 </body>
 
 </html>

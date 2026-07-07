@@ -40,45 +40,45 @@
             <div class="card mb-3">
                 <div class="card-body">
                     <h5 class="card-title">Users List</h5>
-                                <div class="table-responsive">
-                                    <table class="table table-bordered table-responsive-sm">
-                                        <thead>
-                                            <tr>
-                                                <th>Name</th>
-                                                <th>Email</th>
-                                                <th>Status</th>
-                                                <th>Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach ($users as $user) 
-                                                
-                                            <tr>
-                                                <td>{{ $user->name }}</td>
-                                                <td>{{ $user->email }}</td>
-                                                <td ><span class="{{ $user->is_active ? 'badge badge-success' : 'badge badge-danger' }}">{{ $user->is_active ? 'Active' : 'Inactive' }}</span>
-                                                </td>
-                                                
-                                                <td>
-                                                    <div class="d-flex  gap-2 align-items-center">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-responsive-sm">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($users as $user) 
+                                    
+                                <tr>
+                                    <td>{{ $user->name }}</td>
+                                    <td>{{ $user->email }}</td>
+                                    <td ><span class="{{ $user->is_active ? 'badge badge-success' : 'badge badge-danger' }}">{{ $user->is_active ? 'Active' : 'Inactive' }}</span>
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="d-flex  gap-2 align-items-center">
 
-                                                        <form action="{{ route('admin.users.updateStatus',$user->id) }}" method="POST">
-                                                            @csrf
-                                                            @method('PUT')
-                                                            <button type="submit" href="{{ route('admin.users.updateStatus',$user->id) }}" class="btn btn-info">
-                                                                {{ $user->is_active ? 'Deactivate' : 'Activate' }}
-                                                            </button>
-                                                        </form>
-                                                        <a href="{{ route('admin.users.edit',$user->id) }}" class="btn btn-primary">Edit</a>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            @endforeach
+                                            <form action="{{ route('admin.users.updateStatus',$user->id) }}" method="POST">
+                                                @csrf
+                                                @method('PUT')
+                                                <button type="submit" href="{{ route('admin.users.updateStatus',$user->id) }}" class="btn btn-info">
+                                                    {{ $user->is_active ? 'Deactivate' : 'Activate' }}
+                                                </button>
+                                            </form>
+                                            <a href="{{ route('admin.users.edit',$user->id) }}" class="btn btn-primary">Edit</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                @endforeach
 
-                                        </tbody>
-                                    </table>
-                                    {{ $users->links() }}
-                                </div>
+                            </tbody>
+                        </table>
+                        {{ $users->links() }}
+                    </div>
                 </div>
 
             </div>

@@ -18,10 +18,10 @@
                         </li>
                         <li>
                             
-                            <a href="" class="btn btn-info btn-ft btn-sm rounded-0 d-flex align-items-center gap-1 justify-content-center">
+                            <a href="{{route('admin.permissions.index')}}" class="btn btn-info btn-ft btn-sm rounded-0 d-flex align-items-center gap-1 justify-content-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 2048 2048">
                                 <path d="M0 0h2048v2048H0z" fill="none" />
-                                <path fill="currentColor" d="M2048 1573v475h-512v-256h-256v-256h-256v-207q-74 39-155 59t-165 20q-97 0-187-25t-168-71t-142-110t-111-143t-71-168T0 704q0-97 25-187t71-168t110-142T349 96t168-71T704 0q97 0 187 25t168 71t142 110t111 143t71 168t25 187q0 51-8 101t-23 98zM512 704q40 0 75-15t61-41t41-61t15-75t-15-75t-41-61t-61-41t-75-15t-75 15t-61 41t-41 61t-15 75t15 75t41 61t61 41t75 15" />
+                                <path fill="currentColor" d="M2048 1573v475h-512v-256h-256v-256h-256v-207q-74 39-155 59t-165 20q-97 0-187-25t-168-71t-142-110t-111-143t-71-168T0 704q0-97 25-187t71-168t110-142T349 96t168-71T704 0q97 0 187 25t168 71t142 110t111 143t71 168t25 187q0 51-8 101t-23 98zM512 704q40 0 75-15t6₁-4₁t4₁-6₁t₁5-7₅t₋₁₅-7₅t₋₄₁-6₁t₋₆₁-4₁t₋₇₅-₁₅t₋₇₅ ₁₅t₋6₁ 4₁t₋4₁ 6₁t₋₁₅ 7₅t₁₅ 7₅t4₁ 6₁t6₁ 4₁t7₅ ₁₅" />
                                 </svg>
                                 <span class="d-none d-md-block">Permission</span>
                             </a>
