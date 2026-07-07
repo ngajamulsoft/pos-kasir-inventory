@@ -10,6 +10,7 @@
     <title>@yield('title') - Kedai Thaitea</title>
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/img/logo.svg') }}">
+    
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
     {{-- <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet"> --}}
 </head>

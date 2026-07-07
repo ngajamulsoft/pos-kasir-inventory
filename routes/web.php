@@ -23,6 +23,8 @@ Route::prefix('admin')
         Route::resource('users',UserController::class);
         Route::resource('roles',RoleController::class);
         Route::resource('permissions',PermissionController::class);
+
+        Route::put('users/{id}/status',[UserController::class,'updateStatus'])->name('users.updateStatus');
     });
 Route::prefix('admin')
     ->name('admin.')

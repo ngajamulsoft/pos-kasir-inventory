@@ -23,6 +23,7 @@ class User extends Authenticatable implements LaratrustUser, JWTSubject
         'name',
         'email',
         'password',
+        'is_active',
     ];
 
     /**

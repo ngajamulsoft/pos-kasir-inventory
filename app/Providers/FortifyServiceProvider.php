@@ -14,6 +14,9 @@ use Illuminate\Support\Str;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
 use App\Http\Responses\LoginResponse;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -56,6 +59,24 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::loginView(function () {
             return view('auth.login');
+        });
+
+        Fortify::authenticateUsing(function(Request $request){
+            $user = User::where('email',$request->email)->first();
+            if(!$user || ! Hash::check($request->password,$user->password)){
+                return null;
+            }
+
+             if (! $user->is_active) {
+                throw ValidationException::withMessages([
+                    Fortify::username() => 'Akun Anda sudah tidak aktif.',
+                ]);
+
+            
+            }
+            return $user;
+
+
         });
 
         RateLimiter::for('passkeys', function (Request $request) {
