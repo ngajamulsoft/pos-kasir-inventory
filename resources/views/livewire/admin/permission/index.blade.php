@@ -34,9 +34,9 @@
         <div class="row">
             @if($formVisible)
                 @if(!$formUpdate)
-                    <livewire:admin.permission.update />
+                    @livewire('admin.permission.create')
                 @else
-                    <livewire:admin.permission.create />
+                    @livewire('admin.permission.update')
                 @endif
             @endif
         </div>
@@ -63,9 +63,31 @@
                                     <td>{{ $permission->display_name }}</td>
                                     <td>
                                         <div class="d-flex  gap-2 align-items-center">
-                                            <button wire:click="editPermission({{ $permission->id }})" class="btn btn-primary mr-2 border-0" data-toggle="tooltip" data-placement="Edit" title data-original-title="Tooltip in top"><i class="fa fa-edit"></i></button>
-                                            <button wire:click="confirmDelete({{ $permission->id }})" class="btn btn-danger mr-2 border-0" data-toggle="tooltip" data-placement="Delete" title data-original-title="Tooltip in top"><i class="fa fa-trash"></i></button>
-                                            
+                                            <button wire:click="editPermission({{ $permission->id }})" class="btn btn-primary mr-2 border-0" ><i class="fa fa-edit"></i></button>
+                                            {{-- <button
+                                                x-data
+                                                @click="
+                                                    Swal.fire({
+                                                        title: 'Apakah Anda yakin?',
+                                                        text: 'Permission akan dihapus permanen.',
+                                                        icon: 'warning',
+                                                        showCancelButton: true,
+                                                        confirmButtonColor: '#d33',
+                                                        cancelButtonColor: '#3085d6',
+                                                        confirmButtonText: 'Ya, Hapus!',
+                                                        cancelButtonText: 'Batal'
+                                                    }).then((result) => {
+                                                        if (result.isConfirmed) {
+                                                            $wire.deletePermission({{ $permission->id }});
+                                                        }
+                                                    })
+                                                "
+                                                class="btn btn-danger">
+                                                <i class="fa fa-trash"></i>
+                                            </button> --}}
+                                            <x-delete-button
+                                            action="deletePermission"
+                                            :id="$permission->id" />
                                         </div>
                                     </td>
                                 </tr>
@@ -88,20 +110,4 @@
     </div>
     </div>
 </div>
-<script>
-        window.addEventListener('show-delete-confirmation', event => {
-            Swal.fire({
-                title: 'Are you sure?',
-                text: 'Permission akan dihapus permanen.',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes, delete it!'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    Livewire.emit('deleteConfirmed', event.detail.id);
-                }
-            });
-        });
-</script>
+

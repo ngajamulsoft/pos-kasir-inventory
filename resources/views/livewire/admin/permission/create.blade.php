@@ -37,7 +37,7 @@
                                 
                             
                             <button type="submit" class="btn btn-primary">Add Permission</button>
-                            <button type="button" class="btn btn-secondary" wire:click="$emit('formClose')">Cancel</button>
+                            <button type="button" class="btn btn-secondary" wire:click="$dispatch('formClose')">Close</button>
                         </form>
                     </div>
 

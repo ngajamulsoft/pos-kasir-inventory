@@ -17,7 +17,9 @@
     <link rel="stylesheet" href="{{ asset('assets/icons/font-awesome/css/font-awesome.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/icons/simple-line-icons/css/simple-line-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
-    
+
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.min.css" rel="stylesheet">
+
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
     @livewireStyles
 </head>
@@ -114,7 +116,6 @@
     ***********************************-->
 
 
-    <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/common/common.min.js') }}"></script>
     <script src="{{ asset('assets/js/custom.min.js') }}"></script>
     <script src="{{ asset('assets/js/settings.js') }}"></script>
@@ -139,8 +140,15 @@
     <script src="{{ asset('assets/plugins/topojson/topojson.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/datamaps/datamaps.world.min.js') }}"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js"></script>
+    
+
+
+
     @livewireScripts
+
+
+
 </body>
 
 </html>

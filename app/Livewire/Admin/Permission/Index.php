@@ -6,6 +6,7 @@ use App\Models\Permission;
 use Livewire\WithPagination;
 use Livewire\Component;
 use Livewire\Attributes\Url;
+
 class Index extends Component
 {
     use WithPagination;
@@ -18,7 +19,8 @@ class Index extends Component
 
     
     protected $listeners = [
-        'formClose' => 'formCloseHandler'
+        'formClose' => 'formCloseHandler',
+        // 'deleteConfirmed' => 'deletePermission',
     ];
 
     protected $paginationTheme = 'bootstrap';
@@ -44,18 +46,6 @@ class Index extends Component
             'permissions' => $permissions,
         ]);
 
-        // $permissions = Permission::query()
-        // ->when($this->search, function ($query) {
-        //     $query->where('name', 'like', '%' . $this->search . '%');
-        // })
-        // ->latest()
-        // ->get();
-
-        // dd($this->search, $permissions->pluck('name'));
-
-        // return view('livewire.admin.permission.index', [
-        //     'permissions' => $permissions,
-        // ]);
     }
 
     public function formCloseHandler(){
@@ -64,8 +54,8 @@ class Index extends Component
     }
 
     public function createUserPermission(){
-        $this->formVisible = true;
         $this->formUpdate = false;
+        $this->formVisible = true;
     }
 
 
@@ -73,21 +63,21 @@ class Index extends Component
         $this->formVisible = true;
         $this->formUpdate = true;
         $permission = Permission::findOrFail($permissionId);
-        $this->emit('editPermission', $permission);
+        $this->dispatch('editPermission', permission: $permission);
     }
 
-    public function confirmDelete($permissionId){
-        $this->dispatchBrowserEvent('show-delete-confirmation', ['id' => $permissionId]);
-    }
+    public function deletePermission($id)
+    {
+        $permission = Permission::find($id);
 
-    public function deletePermission($permissionId){
-        $permission = Permission::find($permissionId);
-
-        if($permission){
-            $permission->delete();
-            session()->flash('message', 'Permission deleted successfully.');
-            session()->flash('type', 'success');
+        if (!$permission) {
+            return;
         }
-        
+
+        $permission->delete();
+
+        session()->flash('message', 'Permission deleted successfully.');
+        session()->flash('type', 'success');
     }
+
 }

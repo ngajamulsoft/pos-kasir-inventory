@@ -16,6 +16,7 @@
     },
     "dependencies": {
         "font-awesome": "^4.7.0",
-        "simple-line-icons": "^2.5.5"
+        "simple-line-icons": "^2.5.5",
+        "sweetalert2": "^11.26.25"
     }
 }
