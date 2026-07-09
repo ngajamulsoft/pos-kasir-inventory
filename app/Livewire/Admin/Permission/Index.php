@@ -6,7 +6,7 @@ use App\Models\Permission;
 use Livewire\WithPagination;
 use Livewire\Component;
 use Livewire\Attributes\Url;
-
+use Livewire\Attributes\On;
 class Index extends Component
 {
     use WithPagination;
@@ -17,11 +17,6 @@ class Index extends Component
     public $formVisible;
     public $formUpdate = false;
 
-    
-    protected $listeners = [
-        'formClose' => 'formCloseHandler',
-        // 'deleteConfirmed' => 'deletePermission',
-    ];
 
     protected $paginationTheme = 'bootstrap';
 
@@ -47,7 +42,7 @@ class Index extends Component
         ]);
 
     }
-
+    #[On('formClose')]
     public function formCloseHandler(){
         $this->formVisible = false;
         $this->formUpdate = false;
@@ -58,6 +53,12 @@ class Index extends Component
         $this->formVisible = true;
     }
 
+    #[On('permissionCreated')]
+    public function permissionCreatedHandler(){
+        $this->formVisible = false;
+        session()->flash('message', 'Permission created successfully.');
+        session()->flash('type', 'success');
+    }
 
     public function editPermission($permissionId){
         $this->formVisible = true;

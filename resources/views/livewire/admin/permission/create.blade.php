@@ -2,7 +2,7 @@
                 <div class="card mb-3">
                     <div class="card-body">
                         <h5 class="card-title mb-3">Permission Input</h5>
-                        <form wire.submit.prevent="store" method="POST">
+                        <form wire:submit.prevent="store" method="POST">
                             
                             <div class="row">
                                 <div class="col-md-6 mb-3">

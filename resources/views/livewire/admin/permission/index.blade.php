@@ -64,27 +64,7 @@
                                     <td>
                                         <div class="d-flex  gap-2 align-items-center">
                                             <button wire:click="editPermission({{ $permission->id }})" class="btn btn-primary mr-2 border-0" ><i class="fa fa-edit"></i></button>
-                                            {{-- <button
-                                                x-data
-                                                @click="
-                                                    Swal.fire({
-                                                        title: 'Apakah Anda yakin?',
-                                                        text: 'Permission akan dihapus permanen.',
-                                                        icon: 'warning',
-                                                        showCancelButton: true,
-                                                        confirmButtonColor: '#d33',
-                                                        cancelButtonColor: '#3085d6',
-                                                        confirmButtonText: 'Ya, Hapus!',
-                                                        cancelButtonText: 'Batal'
-                                                    }).then((result) => {
-                                                        if (result.isConfirmed) {
-                                                            $wire.deletePermission({{ $permission->id }});
-                                                        }
-                                                    })
-                                                "
-                                                class="btn btn-danger">
-                                                <i class="fa fa-trash"></i>
-                                            </button> --}}
+                                            
                                             <x-delete-button
                                             action="deletePermission"
                                             :id="$permission->id" />
