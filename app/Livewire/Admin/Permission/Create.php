@@ -4,6 +4,7 @@ namespace App\Livewire\Admin\Permission;
 
 use App\Models\Permission;
 use Livewire\Component;
+use Illuminate\Support\Str;
 
 class Create extends Component
 {
@@ -21,9 +22,13 @@ class Create extends Component
             'display_name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
         ]);
-
+        $name = Str::of($this->name)
+            ->trim()
+            ->replaceMatches('/\s+/', '.')
+            ->replaceMatches('/\.+/', '.')
+            ->trim('.');
         Permission::create([
-            'name' => str_replace(' ', '.', $this->name),
+            'name' => (string) $name,
             'display_name' => $this->display_name,
             'description' => $this->description,
         ]);

@@ -16,7 +16,7 @@ class Index extends Component
     public $paginate=10;
     public $formVisible;
     public $formUpdate = false;
-
+    public $editPermissionId;
 
     protected $paginationTheme = 'bootstrap';
 
@@ -60,11 +60,17 @@ class Index extends Component
         session()->flash('type', 'success');
     }
 
-    public function editPermission($permissionId){
+    public function editPermission($id){
         $this->formVisible = true;
         $this->formUpdate = true;
-        $permission = Permission::findOrFail($permissionId);
-        $this->dispatch('editPermission', permission: $permission);
+        $this->editPermissionId = $id;
+    }
+
+    #[On('permissionUpdated')]
+    public function permissionUpdatedHandler(){
+        $this->formVisible = false;
+        session()->flash('message', 'Permission updated successfully.');
+        session()->flash('type', 'success');
     }
 
     public function deletePermission($id)

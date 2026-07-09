@@ -32,11 +32,15 @@
         @endif
         
         <div class="row">
+
             @if($formVisible)
-                @if(!$formUpdate)
-                    @livewire('admin.permission.create')
+                @if($formUpdate)
+                    <livewire:admin.permission.update 
+                        :permissionId="$editPermissionId"
+                        :key="$editPermissionId"
+                    />
                 @else
-                    @livewire('admin.permission.update')
+                    <livewire:admin.permission.create />
                 @endif
             @endif
         </div>
