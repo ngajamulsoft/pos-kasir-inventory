@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
 
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.min.css" rel="stylesheet">
-
+    
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
     @livewireStyles
 </head>
@@ -114,7 +114,7 @@
     <!--**********************************
         Scripts
     ***********************************-->
-
+    
 
     <script src="{{ asset('assets/plugins/common/common.min.js') }}"></script>
     <script src="{{ asset('assets/js/custom.min.js') }}"></script>
@@ -142,11 +142,40 @@
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js"></script>
     
-
-
+    
 
     @livewireScripts
+    
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
 
+        document.querySelectorAll('.form-delete').forEach(function(form) {
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                Swal.fire({
+                    title: 'Apakah Anda yakin?',
+                    text: "Data yang dihapus tidak dapat dikembalikan!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Ya, Hapus!',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+
+                });
+            });
+
+        });
+
+    });
+</script>
 
 
 </body>

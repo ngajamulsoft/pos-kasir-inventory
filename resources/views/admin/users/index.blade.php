@@ -70,6 +70,11 @@
                                                 </button>
                                             </form>
                                             <a href="{{ route('admin.users.edit',$user->id) }}" class="btn btn-primary">Edit</a>
+                                             <form action="{{ route('admin.users.destroy',$user->id) }}" method="POST" class="form-delete">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger border-0 sweet-confirm">Delete</button>
+                                            </form>
                                         </div>
                                     </td>
                                 </tr>

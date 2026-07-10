@@ -134,6 +134,12 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $user = User::findOrFail($id);
+        $user->delete();
+
+        return redirect()->route('admin.users.index')->with([
+            'message' => 'User deleted successfully',
+            'type' => 'success'
+        ]);
     }
 }
