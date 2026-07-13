@@ -39,14 +39,22 @@
                         </li>
                         @endrole
                         <li class="icons">
+                            <?php
+                            $profile = auth()->user()->profile;
+                            ?>
+
                             <div class="user-img c-pointer-x">
                                 <span class="activity active"></span>
-                                <img src="{{ asset('assets/images/user/1.png') }}" height="40" width="40" alt="avatar">
+                                <img src="{{ $profile?->image
+                                ? asset($profile->image)
+                                : 'https://placehold.co/200x200' }}" height="40" width="40" alt="avatar">
                             </div>
                             <div class="drop-down dropdown-profile animated flipInX">
                                 <div class="dropdown-content-body">
                                     <ul>
-                                        <li><a href="javascript:void()"><i class="fa fa-user"></i> <span>My Profile</span></a>
+                                        <li><a href="javascript:void()"><i class="fa fa-lock"></i> <span>Change Password</span></a>
+                                        </li>
+                                        <li><a href="{{ route('user.profile.index') }}"><i class="fa fa-user"></i> <span>My Profile</span></a>
                                         </li>
                                         
                                         <li>

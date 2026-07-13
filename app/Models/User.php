@@ -10,6 +10,7 @@ use Laratrust\Traits\HasRolesAndPermissions;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Database\Eloquent\SoftDeletes;
+USE App\Models\UserProfile;
 class User extends Authenticatable implements LaratrustUser, JWTSubject
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
@@ -59,5 +60,10 @@ class User extends Authenticatable implements LaratrustUser, JWTSubject
     public function getJWTCustomClaims()
     {
         return [];
+    }
+
+    public function profile()
+    {
+        return $this->hasOne(UserProfile::class);
     }
 }

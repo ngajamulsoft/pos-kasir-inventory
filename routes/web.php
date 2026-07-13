@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\UserProfileController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,4 +33,13 @@ Route::prefix('admin')
     ->group(function(){
         Route::get('/dashboard',[AdminDashboardController::class,'index'])
             ->name('dashboard');
+    });
+
+Route::prefix('user')
+    ->name('user.')
+    ->middleware('auth')
+    ->group(function(){
+        Route::get('profile',[UserProfileController::class, 'index'])->name('profile.index');
+        Route::get('profile/edit',[UserProfileController::class, 'edit'])->name('profile.edit');
+        Route::post('profile/update',[UserProfileController::class, 'update'])->name('profile.update');
     });
