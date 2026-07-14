@@ -36,7 +36,7 @@
                 <div class="card-body">
                     <div class="media align-items-center mb-4">
                         <img
-                        class="mr-3 rounded-circle mr-0 mr-sm-3"
+                        class="mr-3 rounded-circle mr-sm-3"
                         src="{{ $profile?->image
                                 ? asset($profile->image)
                                 : 'https://placehold.co/200x200' }}"

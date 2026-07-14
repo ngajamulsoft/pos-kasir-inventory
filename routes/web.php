@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserProfileController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Product\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -42,4 +43,11 @@ Route::prefix('user')
         Route::get('profile',[UserProfileController::class, 'index'])->name('profile.index');
         Route::get('profile/edit',[UserProfileController::class, 'edit'])->name('profile.edit');
         Route::post('profile/update',[UserProfileController::class, 'update'])->name('profile.update');
+    });
+
+Route::prefix('products')
+    ->name('products.')
+    ->middleware('auth')
+    ->group(function(){
+        Route::resource('categories',CategoryController::class);
     });

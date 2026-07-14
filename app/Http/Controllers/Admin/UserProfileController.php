@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\UserProfile;
 use Carbon\Carbon;
 use Intervention\Image\Laravel\Facades\Image;
-use Illuminate\Support\Facades\Storage;
 class UserProfileController extends Controller
 {
 

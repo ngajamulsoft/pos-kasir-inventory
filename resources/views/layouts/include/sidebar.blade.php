@@ -12,41 +12,23 @@
                         </a>
                         <ul aria-expanded="false">
                             <li><a href="index.html">Admin Overview</a></li>
-                            <li><a href="index-2.html">Custommer Overview</a></li>
-                            <li><a href="index-3.html">Employee Overview</a></li>
-                            <li><a href="restaurant-menus.html">Menus</a></li>
-                            <li><a href="restaurant-offers.html">Offer</a></li>
-                            <li><a href="restaurant-reservation.html">Reservation</a></li>
-                            <li><a href="restaurant-employees.html">Employees</a></li>
-                            <li><a href="restaurant-custommer.html">Custommer</a></li>
-                            <li><a href="restaurant-order.html">Order</a></li>
-                            <li><a href="restaurant-packages.html">Packages</a></li>
+
                             
                         </ul>
                     </li>
                     
-                    <li><a class="has-arrow" href="javascript:void()" aria-expanded="false"><i class="fa fa-bars"></i><span class="nav-text">Layouts</span></a>
+                    <li><a class="has-arrow" href="javascript:void()" aria-expanded="false"><i class="fa fa-bars"></i><span class="nav-text">Products</span></a>
                         <ul aria-expanded="false">
-                            <li><a href="layout-blank.html">Blank</a></li>
-                            <li><a href="layout-one-column.html">One Column</a></li>
-                            <li><a href="layout-two-column.html">Two column</a></li>
-                            <li><a href="layout-fixed-header.html">Fixed Header</a></li>
-                            <li><a href="layout-fixed-sidebar.html">Fixed Sidebar</a></li>
-                            <li><a href="layout-horizontal-nav.html">Horizontal</a></li>
-                            <li><a href="layout-rtl.html">RTL</a></li>
-                            <li><a href="layout-boxed.html">Boxed</a></li>
-                            <li><a href="layout-wide-boxed.html">Wide Boxed</a></li>
-                            <li><a href="layout-wide.html">Wide</a></li>
-                            <li><a href="layout-dark.html">Dark</a></li>
-                            <li><a href="layout-light.html">Light</a></li>
+                            <li><a href="{{ route('products.categories.index') }}">Categories</a></li>
+                            <li><a href="layout-one-column.html">Products</a></li>
                         </ul>
                     </li>
-                    <li class="nav-label">Apps</li>
-                    <li><a class="has-arrow" href="javascript:void()" aria-expanded="false"><i class="fa fa-mobile"></i><span class="nav-text">Apps</span></a>
+                    <li class="nav-label">Content Management</li>
+                    <li><a class="has-arrow" href="javascript:void()" aria-expanded="false"><i class="fa fa-mobile"></i><span class="nav-text">CMS</span></a>
                         <ul aria-expanded="false">
-                            <li><a href="email-inbox.html">Mailbox</a></li>
-                            <li><a href="app-profile.html">Profile</a></li>
-                            <li><a href="app-calender.html">Calendar</a></li>
+                            <li><a href="email-inbox.html">Header</a></li>
+                            <li><a href="app-profile.html">About</a></li>
+                            <li><a href="app-calender.html">Footer</a></li>
                         </ul>
                     </li>
                     <li><a href="charts.html" aria-expanded="false"><i class="fa fa-bar-chart"></i> <span class="nav-text">Charts</span></a></li>
