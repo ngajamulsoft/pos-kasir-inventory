@@ -16,7 +16,7 @@
     <!-- row -->
 
     <div class="container-fluid">
-        <input wire:model.live="search" id="search" type="text" class="form-control mb-3" name="search" placeholder="Search...">
+        <input wire:model.live.debounce.500ms="search" id="search" type="text" class="form-control mb-3" name="search" placeholder="Search...">
         <div class="row justify-content-between mb-3">
             <div class="col-12 d-flex flex-column flex-md-row align-items-center justify-content-between">
                 <h2 class="page-heading">Permission Management</h2>

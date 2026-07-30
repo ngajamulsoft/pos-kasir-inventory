@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Product\CategoryController;
+use App\Http\Controllers\Product\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -50,4 +51,5 @@ Route::prefix('products')
     ->middleware('auth')
     ->group(function(){
         Route::resource('categories',CategoryController::class);
+        Route::resource('products',ProductController::class);
     });

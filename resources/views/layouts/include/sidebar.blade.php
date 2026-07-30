@@ -20,7 +20,7 @@
                     <li><a class="has-arrow" href="javascript:void()" aria-expanded="false"><i class="fa fa-bars"></i><span class="nav-text">Products</span></a>
                         <ul aria-expanded="false">
                             <li><a href="{{ route('products.categories.index') }}">Categories</a></li>
-                            <li><a href="layout-one-column.html">Products</a></li>
+                            <li><a href="{{ route('products.products.index') }}">Products</a></li>
                         </ul>
                     </li>
                     <li class="nav-label">Content Management</li>

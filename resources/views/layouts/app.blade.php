@@ -8,7 +8,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Drora - Bootstrap Restaurant Admin Dashboard HTML Template</title>
+    <title>Kedai - @yield('title')</title>
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/img/logo.svg') }}">
     <!-- Custom Stylesheet -->
@@ -20,6 +20,9 @@
 
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.min.css" rel="stylesheet">
     
+    <!-- Switchery -->
+    <link href="{{ asset('assets/plugins/innoto-switchery/dist/switchery.min.css') }}" rel="stylesheet"/>
+
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
     @livewireStyles
 </head>
@@ -139,6 +142,12 @@
     <script src="{{ asset('assets/plugins/d3v3/index.js') }}"></script>
     <script src="{{ asset('assets/plugins/topojson/topojson.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/datamaps/datamaps.world.min.js') }}"></script>
+    
+    <!-- Switchery -->
+    <script src="{{ asset('assets/plugins/innoto-switchery/dist/switchery.min.js') }}"></script>
+    <!-- Switchery init -->
+    <script src="{{ asset('assets/js/plugins-init/switchery-init.js') }}"></script>
+
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js"></script>
     

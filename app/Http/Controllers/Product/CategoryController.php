@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Product;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 class CategoryController extends Controller
@@ -58,8 +59,24 @@ class CategoryController extends Controller
      */
     public function edit(string $id)
     {
-        $category = Category::findOrFail($id);
-        return view('categories.edit',compact('category'));
+        try{
+            $category = Category::findOrFail($id);
+            if(
+                request()->user()->hasRole(['superadmin'])
+            ){
+                return view('categories.edit',compact('category'));
+            }else{
+                return redirect()->route('categories.index')->with([
+                    'message' => 'You are not authorized to access this page',
+                    'type' => 'danger'
+                ]);
+            }
+        }catch(ModelNotFoundException $e){
+            return redirect()->route('admin.dashboard')->with([
+                'message' => 'Category not found',
+                'type' => 'danger'
+            ]);
+        }
     }
 
     /**

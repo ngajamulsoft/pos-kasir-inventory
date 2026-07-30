@@ -36,7 +36,7 @@
                     </div>
                     
                 
-                <button type="submit" class="btn btn-primary">Updater Permission</button>
+                <button type="submit" class="btn btn-primary">Update Permission</button>
                 <button type="button" class="btn btn-secondary" wire:click="$dispatch('formClose')">Close</button>
             </form>
         </div>
