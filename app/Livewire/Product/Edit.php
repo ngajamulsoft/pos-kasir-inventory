@@ -85,7 +85,7 @@ class Edit extends Component
 
         $this->validate([
             'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:products,name,'.$this->productId,
             'category'=>'required',
             'details'=>'required|array|min:1',
             'details.*.variant_id' => 'required',
@@ -99,7 +99,7 @@ class Edit extends Component
 
             'name.required' => 'Nama produk wajib diisi.',
             'name.max' => 'Nama produk maksimal 255 karakter.',
-
+            'name.unique' => 'Nama produk sudah digunakan.',
             'category.required' => 'Kategori wajib dipilih.',
 
             'details.required' => 'Minimal harus memiliki satu varian.',
@@ -143,6 +143,7 @@ class Edit extends Component
             $product->update([
                 'category_id'=>$this->category,
                 'name'=>$this->name,
+                'slug'=>Str::slug($this->name),
                 'description'=>$this->description,
                 'image'=>$imagePath
             ]);

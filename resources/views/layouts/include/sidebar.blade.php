@@ -21,6 +21,7 @@
                         <ul aria-expanded="false">
                             <li><a href="{{ route('products.categories.index') }}">Categories</a></li>
                             <li><a href="{{ route('products.products.index') }}">Products</a></li>
+                            <li><a href="{{ route('products.variants.index') }}">Variants</a></li>
                         </ul>
                     </li>
                     <li class="nav-label">Content Management</li>

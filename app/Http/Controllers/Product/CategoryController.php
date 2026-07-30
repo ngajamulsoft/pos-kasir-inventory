@@ -23,7 +23,23 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        return view('categories.create');
+        try{
+            if(request()->user()->hasRole(['superadmin']))
+            {
+                return view('categories.create');
+            }else{
+                return redirect()->route('categories.index')->with([
+                    'message' => 'You are not authorized to access this page',
+                    'type' => 'danger'
+                ]);
+            }
+        }catch(ModelNotFoundException $e){
+            return redirect()->route('admin.dashboard')->with([
+                'message' => 'Category not found',
+                'type' => 'danger'
+            ]);
+        }
+        
     }
 
     /**
@@ -32,7 +48,10 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:categories,name',
+        ],[
+            'name.required' => 'Nama Category tidak boleh kosong.',
+            'name.unique' => 'Nama Category sudah digunakan.',
         ]);
 
         Category::create([
@@ -57,10 +76,10 @@ class CategoryController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Category $category)
     {
         try{
-            $category = Category::findOrFail($id);
+            // $category = Category::findOrFail($id);
             if(
                 request()->user()->hasRole(['superadmin'])
             ){
@@ -85,7 +104,10 @@ class CategoryController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:categories,name,' . $id,
+        ],[
+            'name.required' => 'Nama Category tidak boleh kosong.',
+            'name.unique' => 'Nama Category sudah digunakan.',
         ]);
 
         $category = Category::findOrFail($id);
@@ -105,11 +127,27 @@ class CategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        $category = Category::findOrFail($id);
-        $category->delete();
-        return redirect()->route('products.categories.index')->with([
-            'message'=>'Category deleted successfully',
-            'type'=>'success'
-        ]);
+        
+
+        try{
+            if(request()->user()->hasRole(['superadmin'])){
+                $category = Category::findOrFail($id);
+                $category->delete();
+                return redirect()->route('products.categories.index')->with([
+                    'message'=>'Category deleted successfully',
+                    'type'=>'success'
+                ]);
+            }else{
+                return redirect()->route('products.categories.index')->with([
+                    'message' => 'You are not authorized to access this page',
+                    'type' => 'danger'
+                ]);
+            }
+        }catch(ModelNotFoundException $e){
+            return redirect()->route('admin.dashboard')->with([
+                'message' => 'Variant not found',
+                'type' => 'danger'
+            ]);
+        }
     }
 }

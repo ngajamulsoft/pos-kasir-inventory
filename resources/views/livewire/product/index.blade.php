@@ -62,7 +62,7 @@
                                 <tbody>
                                     @forelse($products as $product)
                                     <tr>
-                                        <td>{{ $product->category->name }}</td>
+                                        <td>{{ $product->category?->name }}</td>
                                         <td>{{ $product->name }}</td>
                                         <td>
                                             
@@ -152,7 +152,7 @@
                 <img src="{{ $selectedProduct->image ? asset($selectedProduct->image) : 'https://placehold.co/200x200' }}" class="img-fluid img-thumbnail rounded mb-3" alt="">
                     
                 <h4 class="fw-bold">Nama Produk : {{ $selectedProduct->name}}</h4>
-                <p class="text-primary">Kategori : {{ $selectedProduct->category->name }}</p>
+                <p class="text-primary">Kategori : {{ $selectedProduct->category?->name }}</p>
                     
                 
                 <div class="table-responsive">

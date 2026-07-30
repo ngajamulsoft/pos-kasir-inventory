@@ -51,7 +51,7 @@
                                     <td>{{ $category->name }}</td>                                    
                                     <td>
                                         <div class="d-flex  gap-2 align-items-center">
-                                            <a href="{{ route('products.categories.edit',$category->id) }}" class="btn btn-success">Edit</a>
+                                            <a href="{{ route('products.categories.edit',$category->slug) }}" class="btn btn-success">Edit</a>
                                             <form action="{{ route('products.categories.destroy',$category->id) }}" method="POST" class="form-delete">
                                                 @csrf
                                                 @method('DELETE')
