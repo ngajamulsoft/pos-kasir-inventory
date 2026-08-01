@@ -8,14 +8,13 @@ use App\Http\Controllers\Admin\UserProfileController;
 use App\Http\Controllers\cms\AboutController;
 use App\Http\Controllers\Cms\HeaderController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\Product\CategoryController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Product\VariantController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::middleware('auth')->group(function(){
     Route::get('/dashboard',[DashboardController::class,'index'])
