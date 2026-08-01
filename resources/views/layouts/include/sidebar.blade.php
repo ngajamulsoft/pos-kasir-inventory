@@ -27,7 +27,8 @@
                     <li class="nav-label">Content Management</li>
                     <li><a class="has-arrow" href="javascript:void()" aria-expanded="false"><i class="fa fa-mobile"></i><span class="nav-text">CMS</span></a>
                         <ul aria-expanded="false">
-                            <li><a href="email-inbox.html">Header</a></li>
+                            <li><a href="{{ route('cms.header.index') }}">Header</a></li>
+                            <li><a href="{{ route('cms.about.index') }}">About</a></li>
                             <li><a href="app-profile.html">About</a></li>
                             <li><a href="app-calender.html">Footer</a></li>
                         </ul>

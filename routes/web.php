@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserProfileController;
+use App\Http\Controllers\cms\AboutController;
+use App\Http\Controllers\Cms\HeaderController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Product\CategoryController;
 use App\Http\Controllers\Product\ProductController;
@@ -54,4 +56,16 @@ Route::prefix('products')
         Route::resource('categories',CategoryController::class);
         Route::resource('products',ProductController::class);
         Route::resource('variants',VariantController::class);
+    });
+
+Route::prefix('cms')
+    ->name('cms.')
+    ->middleware('auth')
+    ->group(function(){
+        Route::resource('header',HeaderController::class);
+        Route::get('about',[AboutController::class,'index'])->name('about.index');
+        Route::get('about/slider/edit/{id}',[AboutController::class,'sliderEdit'])->name('about.slider.edit');
+        Route::put('about/slider/update/{id}',[AboutController::class,'sliderUpdate'])->name('about.slider.update');
+        Route::get('about/edit/{id}',[AboutController::class,'aboutEdit'])->name('about.edit');
+        Route::put('about/update/{id}',[AboutController::class,'aboutUpdate'])->name('about.update');
     });
