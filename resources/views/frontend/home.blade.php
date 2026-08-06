@@ -203,91 +203,9 @@
 <!-- End why section -->
 <!-- signature -->
 
-<section id="signature">
+<section class="mb-3" id="signature">
     <div class="container">
-        <div class="row">
-            <h1 class="title-2 mt-5" style="color: #0A0C0B;">Our Signature Dishes</h1>
-            <div class="d-flex justify-content-center mt-3">
-                <ul class="nav gap-2">
-                    <li>
-                        <a href="" class="btn btn-outline-warning rounded-5 border-0 active">All</a>
-                    </li>
-                    <li>
-                        <a href="" class="btn btn-outline-warning rounded-5 border-0">Makanan</a>
-                    </li>
-                    <li>
-                        <a href="" class="btn btn-outline-warning rounded-5 border-0">Minuman</a>
-                    </li>
-                </ul>
-            </div>
-            
-        </div>
-        <div class="row mt-3">
-
-                <div class="col-6 col-md-4 col-lg-2 d-flex justify-content-center">
-                    <div class="d-flex flex-column align-items-center justify-content-center">
-
-                        <a href="" class="btn-menu">
-                            <img src="assets/images/kebab-sapi-big 1.png" alt="img-fluid">
-                        </a>
-                        <p class="mt-2 mb-0">Kebab Sapi</p>
-                        <p class="fw-bold" style="color: #004122;">Rp. 20.000</p>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-2 d-flex justify-content-center">
-                    <div class="d-flex flex-column align-items-center justify-content-center">
-
-                        <a href="" class="btn-menu">
-                            <img src="assets/images/kebab-sapi-big 1.png" alt="img-fluid">
-                        </a>
-                        <p class="mt-2 mb-0">Kebab Sapi</p>
-                        <p class="fw-bold" style="color: #004122;">Rp. 20.000</p>
-                    </div>
-                </div>
-                <div class="col-6 col-md-4 col-lg-2 d-flex justify-content-center">
-                    <div class="d-flex flex-column align-items-center justify-content-center">
-
-                        <a href="" class="btn-menu">
-                            <img src="assets/images/kebab-sapi-big 1.png" alt="img-fluid">
-                        </a>
-                        <p class="mt-2 mb-0">Kebab Sapi</p>
-                        <p class="fw-bold" style="color: #004122;">Rp. 20.000</p>
-                    </div>
-                </div>
-                <div class="col-6 col-md-4 col-lg-2 d-flex justify-content-center">
-                    <div class="d-flex flex-column align-items-center justify-content-center">
-
-                        <a href="" class="btn-menu">
-                            <img src="assets/images/kebab-sapi-big 1.png" alt="img-fluid">
-                        </a>
-                        <p class="mt-2 mb-0">Kebab Sapi</p>
-                        <p class="fw-bold" style="color: #004122;">Rp. 20.000</p>
-                    </div>
-                </div>
-                <div class="col-6 col-md-4 col-lg-2 d-flex justify-content-center">
-                    <div class="d-flex flex-column align-items-center justify-content-center">
-
-                        <a href="" class="btn-menu">
-                            <img src="assets/images/kebab-sapi-big 1.png" alt="img-fluid">
-                        </a>
-                        <p class="mt-2 mb-0">Kebab Sapi</p>
-                        <p class="fw-bold" style="color: #004122;">Rp. 20.000</p>
-                    </div>
-                </div>
-                
-                <div class="col-6 col-md-4 col-lg-2 d-flex justify-content-center">
-                    <div class="d-flex flex-column align-items-center justify-content-center">
-
-                        <a href="" class="btn-menu">
-                            <img src="assets/images/kebab-sapi-big 1.png" alt="img-fluid">
-                        </a>
-                        <p class="mt-2 mb-0">Kebab Sapi</p>
-                        <p class="fw-bold" style="color: #004122;">Rp. 20.000</p>
-                    </div>
-                </div>
-                
-        </div>
+        <livewire:frontend.home-product />
     </div>
 </section>
 <!-- end signature -->
@@ -303,7 +221,7 @@
             </div>
             <div class="col d-flex flex-column gap-2 align-items-end">
                 <a href="" class="d-flex justify-content-center align-items-center btn-social">
-                    <img src="assets/images/mdi--instagram (white) 1.svg" alt="" class="social-icon me-2">
+                    <img src="{{ ('frontend/assets/images/mdi--instagram (white) 1.svg') }}" alt="" class="social-icon me-2">
                     kedaithaitealmj
                 </a>
                 <a href="" class="d-flex justify-content-center align-items-center btn-social">
