@@ -5,13 +5,13 @@
                 <ul class="nav gap-2">
 
                     <li>
-                        <button wire:click="filterCategory('all')" class="btn {{ $selectedCategory = 'all' ? 'btn-outline-primary border-0' : 'btn-outline-primary' }} rounded-5 ">All</button>
+                        <button wire:click="filterCategory('all')" class="btn {{ $selectedCategory == 'all' ? 'btn-success' : 'btn-outline-success' }} rounded-5 ">All</button>
                     </li>
                     @foreach($categories as $category)
                     <li>
                         <button
                         wire:click="filterCategory('{{ $category->name }}')"
-                        class="btn {{ $selectedCategory == $category->name ? 'btn-outline-primary border-0' : 'btn-outline-primary' }} rounded-5 "
+                        class="btn {{ $selectedCategory == $category->name ? 'btn-success' : 'btn-outline-success' }} rounded-5"
                         >{{ $category->name }}
                         </button>
                     </li>

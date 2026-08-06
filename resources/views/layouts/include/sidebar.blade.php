@@ -29,8 +29,7 @@
                         <ul aria-expanded="false">
                             <li><a href="{{ route('cms.header.index') }}">Header</a></li>
                             <li><a href="{{ route('cms.about.index') }}">About</a></li>
-                            <li><a href="app-profile.html">About</a></li>
-                            <li><a href="app-calender.html">Footer</a></li>
+                            <li><a href="{{ route('cms.footer.index') }}">Footer</a></li>
                         </ul>
                     </li>
                     <li><a href="charts.html" aria-expanded="false"><i class="fa fa-bar-chart"></i> <span class="nav-text">Charts</span></a></li>

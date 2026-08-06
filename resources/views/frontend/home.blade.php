@@ -221,15 +221,15 @@
             </div>
             <div class="col d-flex flex-column gap-2 align-items-end">
                 <a href="" class="d-flex justify-content-center align-items-center btn-social">
-                    <img src="{{ ('frontend/assets/images/mdi--instagram (white) 1.svg') }}" alt="" class="social-icon me-2">
+                    <img src="{{ asset('frontend/assets/images/mdi--instagram (white) 1.svg') }}" alt="" class="social-icon me-2">
                     kedaithaitealmj
                 </a>
                 <a href="" class="d-flex justify-content-center align-items-center btn-social">
-                    <img src="assets/images/ic--baseline-tiktok (white) 1.svg" alt="" class="social-icon me-2">
+                    <img src="{{ asset('frontend/assets/images/ic--baseline-tiktok (white) 1.svg') }}" alt="" class="social-icon me-2">
                     kedaithaitea
                 </a>
                 <a href="" class="d-flex justify-content-center align-items-center btn-social">
-                    <img src="assets/images/ic--baseline-whatsapp (white) 1.svg" alt="" class="social-icon me-2">
+                    <img src="{{ asset('frontend/assets/images/ic--baseline-whatsapp (white) 1.svg') }}" alt="" class="social-icon me-2">
                     085257703314
                 </a>
             </div>
