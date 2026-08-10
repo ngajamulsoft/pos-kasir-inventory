@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserProfileController;
 use App\Http\Controllers\cms\AboutController;
+use App\Http\Controllers\cms\FooterController;
 use App\Http\Controllers\Cms\HeaderController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\frontend\HomeController;
@@ -67,4 +68,7 @@ Route::prefix('cms')
         Route::put('about/slider/update/{id}',[AboutController::class,'sliderUpdate'])->name('about.slider.update');
         Route::get('about/edit/{id}',[AboutController::class,'aboutEdit'])->name('about.edit');
         Route::put('about/update/{id}',[AboutController::class,'aboutUpdate'])->name('about.update');
+        Route::get('footer',[FooterController::class,'index'])->name('footer.index');
+        Route::get('footer/edit/{id}',[FooterController::class,'edit'])->name('footer.edit');
+        Route::put('footer/update/{id}',[FooterController::class,'update'])->name('footer.update');
     });

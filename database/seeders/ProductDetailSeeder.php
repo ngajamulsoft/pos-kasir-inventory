@@ -5,7 +5,8 @@ namespace Database\Seeders;
 use App\Models\ProductDetail;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 class ProductDetailSeeder extends Seeder
 {
     /**
@@ -13,6 +14,8 @@ class ProductDetailSeeder extends Seeder
      */
     public function run(): void
     {
+        Schema::disableForeignKeyConstraints();
+        DB::table('product_details')->truncate();
         $productDetails = [
             [
                 'product_id' => 1,
@@ -69,5 +72,8 @@ class ProductDetailSeeder extends Seeder
 
             
         }
+
+        Schema::enableForeignKeyConstraints();
+
     }
 }

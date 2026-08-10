@@ -105,7 +105,6 @@
                         </div>
                         <div class="carousel-inner">
                             @foreach($imageSliders as $slider)
-                                
                                 <div class="carousel-item active">
                                 <img src="{{ $slider->image }}" class="d-block w-100" alt="...">
                                 <div class="carousel-caption d-none d-md-block">
@@ -211,7 +210,7 @@
 <!-- end signature -->
 <!-- footer -->
 <div class="mt-3 ">
-    <img src="assets/images/wave-footer.svg" alt="" class=" img-fluid w-100 d-block d-md-none">
+    <img src="{{ asset('frontend/assets/images/wave-footer.svg') }}" alt="" class=" img-fluid w-100 d-block d-md-none">
 </div>
 <section id="footer">
 
@@ -220,17 +219,17 @@
                 <h1 class="title-2" style="color:#FAFAFA;">Best food crafted for <br> Modern lifestyle</h1>
             </div>
             <div class="col d-flex flex-column gap-2 align-items-end">
-                <a href="" class="d-flex justify-content-center align-items-center btn-social">
+                <a href="https://www.instagram.com/{{ $footer[0]->link }}" class="d-flex justify-content-center align-items-center btn-social">
                     <img src="{{ asset('frontend/assets/images/mdi--instagram (white) 1.svg') }}" alt="" class="social-icon me-2">
-                    kedaithaitealmj
+                    {{ $footer[0]->title }}
                 </a>
-                <a href="" class="d-flex justify-content-center align-items-center btn-social">
+                <a href="https://www.tiktok.com/{{ ($footer[1]->link) }}" class="d-flex justify-content-center align-items-center btn-social">
                     <img src="{{ asset('frontend/assets/images/ic--baseline-tiktok (white) 1.svg') }}" alt="" class="social-icon me-2">
-                    kedaithaitea
+                    {{ $footer[1]->title }}
                 </a>
-                <a href="" class="d-flex justify-content-center align-items-center btn-social">
+                <a href="https://wa.me/{{ $footer[2]->link }}" class="d-flex justify-content-center align-items-center btn-social">
                     <img src="{{ asset('frontend/assets/images/ic--baseline-whatsapp (white) 1.svg') }}" alt="" class="social-icon me-2">
-                    085257703314
+                    {{$footer[2]->title }}
                 </a>
             </div>
         </div>

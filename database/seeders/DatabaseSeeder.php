@@ -20,5 +20,6 @@ class DatabaseSeeder extends Seeder
         $this->call(HeaderSeeder::class);
         $this->call(AboutSeeder::class);
         $this->call(ImageSliderSeeder::class);
+        $this->call(FooterSeeder::class);
     }
 }

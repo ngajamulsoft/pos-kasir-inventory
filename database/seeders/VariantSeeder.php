@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Variant;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 class VariantSeeder extends Seeder
 {
@@ -13,7 +14,8 @@ class VariantSeeder extends Seeder
      */
     public function run(): void
     {
-
+        Schema::disableForeignKeyConstraints();
+        DB::table('variants')->truncate();
         $variants = [
             [
                 'name' => 'Small',
@@ -28,7 +30,6 @@ class VariantSeeder extends Seeder
                 'slug' => 'jumbo',
             ],
         ];
-        Schema::disableForeignKeyConstraints();
         foreach ($variants as $variant) {
             Variant::create($variant);
         }
