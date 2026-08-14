@@ -10,12 +10,14 @@ use App\Http\Controllers\cms\FooterController;
 use App\Http\Controllers\Cms\HeaderController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\frontend\HomeController;
+use App\Http\Controllers\frontend\MenuController;
 use App\Http\Controllers\Product\CategoryController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Product\VariantController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
 
 Route::middleware('auth')->group(function(){
     Route::get('/dashboard',[DashboardController::class,'index'])
@@ -71,4 +73,7 @@ Route::prefix('cms')
         Route::get('footer',[FooterController::class,'index'])->name('footer.index');
         Route::get('footer/edit/{id}',[FooterController::class,'edit'])->name('footer.edit');
         Route::put('footer/update/{id}',[FooterController::class,'update'])->name('footer.update');
+        
     });
+
+

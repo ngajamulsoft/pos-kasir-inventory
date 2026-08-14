@@ -28,7 +28,7 @@ class HomeProduct extends Component
                 });
             })
             ->latest()
-            ->limit(6)
+            ->limit(12)
             ->get();
         return view('livewire.frontend.home-product', compact('categories', 'products'));
     }

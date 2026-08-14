@@ -29,6 +29,38 @@ class VariantSeeder extends Seeder
                 'name' => 'Jumbo',
                 'slug' => 'jumbo',
             ],
+            [
+                'name' => 'Original',
+                'slug' => 'original',
+            ],
+            [
+                'name' => 'Coklat',
+                'slug' => 'coklat',
+            ],
+            [
+                'name' => 'Keju',
+                'slug' => 'keju',
+            ],
+            [
+                'name' => 'Coklat Keju',
+                'slug' => 'coklat-keju',
+            ],
+            [
+                'name' => 'Double',
+                'slug' => 'double',
+            ],
+            [
+                'name' => 'Telur',
+                'slug' => 'telur',
+            ],
+            [
+                'name' => 'Spesial',
+                'slug' => 'spesial',
+            ],
+            [
+                'name' => 'Mozzarella',
+                'slug' => 'mozzarella',
+            ],
         ];
         foreach ($variants as $variant) {
             Variant::create($variant);

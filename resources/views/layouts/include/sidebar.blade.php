@@ -32,11 +32,11 @@
                             <li><a href="{{ route('cms.footer.index') }}">Footer</a></li>
                         </ul>
                     </li>
-                    <li><a href="charts.html" aria-expanded="false"><i class="fa fa-bar-chart"></i> <span class="nav-text">Charts</span></a></li>
-                    <li class="nav-label">UI Components</li>
-                    <li><a href="ui-bootstrap.html" aria-expanded="false"><i class="fa fa-diamond"></i><span class="nav-text">UI Bootstrap</span></a></li>
-                    <li><a href="components.html" aria-expanded="false"><i class="fa fa-puzzle-piece"></i><span class="nav-text">Components</span></a></li>
-                    <li><a href="widget-basic.html" aria-expanded="false"><i class="fa fa-badge"></i><span class="nav-text">Widget</span></a></li>
+                    
+                    <li class="nav-label">POS - Point Of Sale</li>
+                    <li><a href="ui-bootstrap.html" aria-expanded="false"><i class="fa fa-diamond"></i><span class="nav-text">Transaksi</span></a></li>
+                    <li><a href="components.html" aria-expanded="false"><i class="fa fa-puzzle-piece"></i><span class="nav-text">History</span></a></li>
+                    
                     <li class="nav-label">Forms</li>
                     <li><a href="forms.html" aria-expanded="false"><i class="fa fa-cog"></i><span class="nav-text">Forms</span></a></li>
                     <li class="nav-label">Table</li>
