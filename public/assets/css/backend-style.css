@@ -1,0 +1,202 @@
+:root{
+    --brand-orange: #F0562D;
+    --brand-orange-soft: #FFF1EC;
+    --page-bg:#F5F6FA;
+    --text-dark:#1F2937;
+    --text-muted: #9CA3AF;
+    --border-light: #EDEDF2;
+    --yellow:#FFCC00;
+}
+.topbar{
+    background: #fff;
+    border-bottom: 1px solid var(--border-light);
+    padding:16px 24px;
+
+}
+
+.search-box{
+    background: var(--page-bg);
+    border-radius: 10px;
+    border:1px solid var(--border-light);
+}
+
+.btn-filter{
+    background: var(--brand-orange);
+    color:#fff;
+    border-radius:10px;
+    font-size: .9rem;
+    padding:8px 18px;
+}
+
+.btn-filter.btn-sm {
+    padding: 4px 10px;
+    font-size: .8rem;
+}
+
+.btn-filter:hover{
+    background: var(--brand-orange-soft);
+    color:var(--brand-orange);
+    border:1px solid var(--brand-orange);
+}
+
+.btn-filter:active{
+    background: var(--brand-orange-soft);
+    color:var(--text-dark);
+    border:1px solid var(--text-dark);
+}
+
+.cart-icon{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--brand-orange-soft);
+    color:var(--brand-orange);
+    align-items:center;
+    justify-content:center;
+    display:flex;
+    border:1px solid var(--brand-orange-soft);
+
+}
+
+.cart-icon:hover{
+    background-color: var(--brand-orange);
+    color:#fff;
+    border:1px solid var(--brand-orange);
+}
+
+.category-box{
+    border:1px solid var(--border-light);
+    border-radius:12px;
+    padding: 10px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor: pointer;
+    font-size: .85rem;
+    gap:8px;
+    white-space:nowrap;
+}
+
+.category-box:hover{
+    
+    border-color:var(--brand-orange);
+    background: var(--brand-orange-soft);
+    color:var(--brand-orange);
+    font-weight:600;
+}
+.category-box:active{
+    border-color:var(--brand-orange);
+    background: var(--brand-orange-soft);
+    color:var(--brand-orange);
+    font-weight:600;
+}
+
+.food-card{
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 14px;
+    height: 100%;
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+.food-card:hover, .food-card:hover p{
+    border-color: var(--brand-orange);
+    color:var(--brand-orange);
+    background: #fff;
+    
+}
+
+.food-thumb{
+    background: var(--page-bg);
+    border-radius: 12px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    margin-bottom: 12px;
+}
+.invoice-panel{
+    background: #fff;
+    border:1px solid var(--border-light);
+    border-radius:16px;
+    padding:18px;
+}
+.invoice-item{
+    padding:8px 0;
+    border-bottom: 1px dashed var(--border-light);
+
+}
+
+.invoice-name{
+    font-size:.85rem;
+    font-weight:600;
+    margin-bottom:0;
+    color:var(--text-dark);
+}
+.invoice-variant{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap:10px;
+    margin-bottom: 0.5rem;
+}
+
+.variant-count{
+    width:30px;
+    height:30px;
+    background:var(--page-bg);
+    display:flex;
+    align-items:center;
+    justify-content: center;
+    border-radius:5px;
+    color:var(--text-dark);
+
+}
+
+.variant-name{
+    display:flex;
+    align-items:center;
+    justify-content: center;
+    background-color:var(--brand-orange-soft);
+    color:var(--brand-orange);
+    border-radius:5px;
+    padding: 4px 10px;
+    font-size:.9rem;
+    font-weight:600;
+    margin-bottom:0;
+}
+
+.summary-box{
+    border:1px dashed var(--text-dark);
+    border-radius:12px;
+    padding:14px;
+    margin-top:14px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content: space-between;
+    font-size:.85rem;
+    margin-bottom:6px;
+    color:var(--text-dark);
+}
+
+.summary-total{
+    font-weight:700;
+    font-size:.95rem;
+}
+
+.payment-icon{
+    border:1px solid var(--text-dark);
+    border-radius:10px;
+    padding: 10px 20px;
+}
+
+.payment-icon:hover, .payment-icon.active{
+    border-color:var(--brand-orange);
+    color:var(--brand-orange);
+    background-color: var(--brand-orange-soft);
+}

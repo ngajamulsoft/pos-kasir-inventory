@@ -11,6 +11,7 @@ use App\Http\Controllers\Cms\HeaderController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\frontend\MenuController;
+use App\Http\Controllers\pos\TransaksiController;
 use App\Http\Controllers\Product\CategoryController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Product\VariantController;
@@ -44,7 +45,7 @@ Route::prefix('admin')
 
 Route::prefix('user')
     ->name('user.')
-    ->middleware('auth')
+    ->middleware(['auth','role:superadmin|admin|user'])
     ->group(function(){
         Route::get('profile',[UserProfileController::class, 'index'])->name('profile.index');
         Route::get('profile/edit',[UserProfileController::class, 'edit'])->name('profile.edit');
@@ -53,7 +54,7 @@ Route::prefix('user')
 
 Route::prefix('products')
     ->name('products.')
-    ->middleware('auth')
+    ->middleware(['auth','role:superadmin|admin'])
     ->group(function(){
         Route::resource('categories',CategoryController::class);
         Route::resource('products',ProductController::class);
@@ -62,7 +63,7 @@ Route::prefix('products')
 
 Route::prefix('cms')
     ->name('cms.')
-    ->middleware('auth')
+    ->middleware(['auth','role:superadmin|admin'])
     ->group(function(){
         Route::resource('header',HeaderController::class);
         Route::get('about',[AboutController::class,'index'])->name('about.index');
@@ -76,4 +77,10 @@ Route::prefix('cms')
         
     });
 
+Route::prefix('pos')
+    ->name('pos.')
+    ->middleware(['auth','role:superadmin|admin'])
+    ->group(function(){
+        Route::get('transaksi',[TransaksiController::class,'index'])->name('transaksi.index');
+    });
 

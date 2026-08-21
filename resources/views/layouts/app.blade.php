@@ -24,6 +24,7 @@
     <link href="{{ asset('assets/plugins/innoto-switchery/dist/switchery.min.css') }}" rel="stylesheet"/>
 
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/backend-style.css') }}" rel="stylesheet">
     @livewireStyles
 </head>
 

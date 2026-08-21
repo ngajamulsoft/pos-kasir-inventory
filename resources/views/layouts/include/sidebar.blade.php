@@ -34,7 +34,7 @@
                     </li>
                     
                     <li class="nav-label">POS - Point Of Sale</li>
-                    <li><a href="ui-bootstrap.html" aria-expanded="false"><i class="fa fa-diamond"></i><span class="nav-text">Transaksi</span></a></li>
+                    <li><a href="{{ route('pos.transaksi.index') }}" aria-expanded="false"><i class="fa fa-diamond"></i><span class="nav-text">Transaksi</span></a></li>
                     <li><a href="components.html" aria-expanded="false"><i class="fa fa-puzzle-piece"></i><span class="nav-text">History</span></a></li>
                     
                     <li class="nav-label">Forms</li>
