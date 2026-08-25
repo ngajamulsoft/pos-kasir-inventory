@@ -77,6 +77,10 @@
     white-space:nowrap;
 }
 
+.category-box.active{
+    background: var(--brand-orange);
+    color:var(--page-bg);
+}
 .category-box:hover{
     
     border-color:var(--brand-orange);
@@ -111,12 +115,20 @@
     background: var(--page-bg);
     border-radius: 12px;
     height: 130px;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 3rem;
     position: relative;
     margin-bottom: 12px;
+}
+
+.food-thumb img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 .invoice-panel{
     background: #fff;

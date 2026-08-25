@@ -157,6 +157,25 @@
     @livewireScripts
     
 <script>
+    (function () {
+        const hamburger = document.querySelector('.hamburger');
+        const mobileQuery = window.matchMedia('(max-width: 767.98px)');
+
+        if (!hamburger) {
+            return;
+        }
+
+        const updateHamburgerState = function (event) {
+            hamburger.classList.toggle('is-active', event.matches);
+        };
+
+        updateHamburgerState(mobileQuery);
+        window.addEventListener('load', function () {
+            updateHamburgerState(mobileQuery);
+        });
+        mobileQuery.addEventListener('change', updateHamburgerState);
+    })();
+
     document.addEventListener('DOMContentLoaded', function () {
 
         document.querySelectorAll('.form-delete').forEach(function(form) {
