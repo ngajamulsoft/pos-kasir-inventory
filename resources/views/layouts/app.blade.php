@@ -30,7 +30,8 @@
 
 <body>
 
-    
+    <livewire:session-checker />
+
     <!--**********************************
         Main wrapper start
     ***********************************-->
@@ -121,6 +122,14 @@
     
 
     <script src="{{ asset('assets/plugins/common/common.min.js') }}"></script>
+
+    <script>
+        window.toastr = window.toastr || {};
+        ['clear', 'success', 'error', 'info', 'warning'].forEach(function (method) {
+            window.toastr[method] = function () {};
+        });
+    </script>
+
     <script src="{{ asset('assets/js/custom.min.js') }}"></script>
     <script src="{{ asset('assets/js/settings.js') }}"></script>
     <script src="{{ asset('assets/js/quixnav.js') }}"></script>
@@ -155,8 +164,18 @@
     
 
     @livewireScripts
-    
+
 <script>
+    window.addEventListener('load', function () {
+        if (window.toastr) {
+            window.toastr.clear();
+        }
+
+        document.querySelectorAll('.toast, .toast-container, .toast-item, .toast-info, .toast-success').forEach(function (el) {
+            el.remove();
+        });
+    });
+
     (function () {
         const hamburger = document.querySelector('.hamburger');
         const mobileQuery = window.matchMedia('(max-width: 767.98px)');

@@ -2,18 +2,27 @@
 
 namespace App\Livewire\Pos;
 
+use App\Facades\Cart;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductDetail;
 use Livewire\Component;
-
+use Livewire\Attributes\On;
 class Transaksi extends Component
 {
     public $search='';
     public $limit=10;
     public $category_id = '';
     public $selectedCategory = 'all';
+    public $cart;
+    public $cartItems=[];
+    // public $detailId;
     // protected $paginationTheme = 'bootstrap';
-
+    public function mount(){
+        $this->cart = Cart::get();
+        $this->cartItems;
+        $this->loadCartItems();
+    }
     public function updatedSearch()
     {
         
@@ -48,4 +57,24 @@ class Transaksi extends Component
 
         return view('livewire.pos.transaksi',compact('categories','products','totalProducts'));
     }
+    #[On('addToCart')]
+    public function addToCart($detailId){
+        $detail = ProductDetail::with(['product','variant'])
+            ->findOrFail($detailId);
+        Cart::add($detail);
+
+        $this->loadCartItems();
+
+        $this->dispatch('updateCart');
+    }
+
+    #[On('updateCart')]
+    public function loadCartItems(){
+        $this->cartItems = collect(Cart::get()['products'])
+        ->groupBy('product_id')
+        ->map->count()
+        ->toArray();
+    }
+
+
 }
