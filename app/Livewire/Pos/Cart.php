@@ -3,6 +3,8 @@
 namespace App\Livewire\Pos;
 
 use App\Facades\Cart as FacadesCart;
+use App\Models\Transaction;
+use Carbon\Carbon;
 use Livewire\Component;
 use Livewire\Attributes\On;
 
@@ -13,6 +15,8 @@ class Cart extends Component
     public $totalCart=0;
     public $discount=0;
     public $paymentMethods = 'cash';
+
+
     public function mount(){
         $this->cart = FacadesCart::get();
         $this->loadCart();
@@ -71,8 +75,12 @@ class Cart extends Component
     }
 
     public function selectPayment($method){
+        $cart = FacadesCart::get();
+        $cart['payment_method'] = $method;
+        FacadesCart::set($cart);
         $this->paymentMethods = $method;
     }
-
+    
+    
     
 }

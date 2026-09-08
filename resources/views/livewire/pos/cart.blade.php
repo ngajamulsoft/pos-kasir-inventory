@@ -58,5 +58,9 @@
             <span class="fw-bold">Qris</span>
         </button>
     </div>
-    <button type="submit" class="btn btn-filter w-100">Proses Pembayaran</button>
+    @if ($cart['products']->isNotEmpty())
+        <a href="{{ route('checkout.pembayaran.index') }}" class="btn btn-filter w-100">Proses Pembayaran</a>
+    @else
+        <button type="button" class="btn btn-filter disabled w-100" disabled>Proses Pembayaran</button>
+    @endif
 </div>

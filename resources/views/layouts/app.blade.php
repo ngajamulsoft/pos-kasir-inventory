@@ -166,6 +166,21 @@
     @livewireScripts
 
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const mainWrapper = document.getElementById('main-wrapper');
+        const menu = window.jQuery ? window.jQuery('#menu') : null;
+
+        if (mainWrapper) {
+            mainWrapper.classList.add('show');
+        }
+
+        if (menu && menu.length && typeof menu.metisMenu === 'function') {
+            menu.metisMenu();
+        }
+    });
+</script>
+
+<script>
     window.addEventListener('load', function () {
         if (window.toastr) {
             window.toastr.clear();

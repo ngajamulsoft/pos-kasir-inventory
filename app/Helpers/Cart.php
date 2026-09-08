@@ -26,12 +26,14 @@ class Cart
     public function empty(){
         return [
             'products'=>[],
+            'invoice_number'=>null,
         ];
 
     }
 
     public function add(ProductDetail $product_detail){
         $cart = $this->get();
+        $product_detail->qty = 1;
         array_push($cart['products'], $product_detail);
         $this->set($cart);
     }
@@ -56,5 +58,7 @@ class Cart
     public function clear(){
         $this->set($this->empty());
     }
+
+
     
 }

@@ -61,6 +61,7 @@ class Transaksi extends Component
     public function addToCart($detailId){
         $detail = ProductDetail::with(['product','variant'])
             ->findOrFail($detailId);
+        $cart = Cart::get();
         Cart::add($detail);
 
         $this->loadCartItems();

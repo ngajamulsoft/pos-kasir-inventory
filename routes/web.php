@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserProfileController;
+use App\Http\Controllers\Checkout\CheckoutController;
 use App\Http\Controllers\cms\AboutController;
 use App\Http\Controllers\cms\FooterController;
 use App\Http\Controllers\Cms\HeaderController;
@@ -82,5 +83,12 @@ Route::prefix('pos')
     ->middleware(['auth','role:superadmin|admin'])
     ->group(function(){
         Route::get('transaksi',[TransaksiController::class,'index'])->name('transaksi.index');
+    });
+
+Route::prefix('checkout')
+    ->name('checkout.')
+    ->middleware(['auth','role:superadmin|admin'])
+    ->group(function(){
+        Route::get('pembayaran',[CheckoutController::class,'index'])->name('pembayaran.index');
     });
 

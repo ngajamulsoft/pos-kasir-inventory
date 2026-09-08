@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class TransactionDetail extends Model
+{
+    protected $fillable = [
+        'transaction_id',
+        'product_name',
+        'variant_name',
+        'harga_modal',
+        'harga_jual',
+        'qty',
+        'subtotal',
+    ];
+
+    public function transaction(){
+        return $this->belongsTo(Transaction::class);
+    }
+}
