@@ -18,12 +18,14 @@
         </div>
         
         <div class="row">
-            <div class="col-12">
+            <div class="col">
                 <livewire:checkout.transaction-summary />
             </div>
-            {{-- <div class="col-12 col-lg-6">
-                <livewire:checkout.calculator />
-            </div> --}}
+            <div class="col">
+            <livewire:checkout.nota-transaksi />
+            </div>
+            
+            
         </div>
    </main>
 @endsection

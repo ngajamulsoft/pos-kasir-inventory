@@ -26,6 +26,8 @@
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/backend-style.css') }}" rel="stylesheet">
     @livewireStyles
+    {{-- @vite('resources/js/app.js') --}}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body>
@@ -161,9 +163,22 @@
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js"></script>
     
-    
+    <script src="https://cdn.jsdelivr.net/npm/qz-tray@2/qz-tray.js"></script>
 
     @livewireScripts
+{{-- toastr script --}}
+
+<script>
+document.addEventListener('livewire:init', () => {
+
+    Livewire.on('toast', (event) => {
+
+        toastr[event.type](event.message, event.title ?? '');
+
+    });
+
+});
+</script>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {

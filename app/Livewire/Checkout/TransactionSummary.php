@@ -21,7 +21,7 @@ class TransactionSummary extends Component
     public $payment = 0;
     public $change = 0;
     public $grandTotal = 0;
-
+    public $visible;
     public function mount(){
         $cart = FacadesCart::get();
 
@@ -73,32 +73,6 @@ class TransactionSummary extends Component
 
     public function completeTransaction()
     {
-        // $cart = FacadesCart::get();
-        // $invoice_number = $cart['invoice_number'];
-        // $dataTransaction = [
-        //     'user_id' => Auth::id(),
-        //     'invoice' => $invoice_number,
-        //     'transaction_date' => Carbon::now(),
-        //     'total' => $this->grandTotal,
-        //     'bayar' => $this->payment,
-        //     'kembalian' => $this->change,
-        //     'payment_method' => $this->paymentMethods
-        // ];
-
-        // if($cart['products']){
-        //     $transaction = Transaction::create($dataTransaction);
-        //     if($transaction){
-        //         $productIds = collect($cart['products'])->pluck('product_id')->toArray();
-        //         $products = ProductDetail::whereIn('id', $productIds)->get();
-        //         $productName = $products->pluck('product_name')->toArray();
-        //         $productHarga = $products->pluck('harga_jual')->toArray();
-                
-        //         $variantIds = collect($cart['products'])->pluck('variant_id')->toArray();
-        //         $variants = ProductDetail::whereIn('id', $variantIds)->get();
-        //         $variantName = $variants->pluck('variant_name')->toArray();
-        //         FacadesCart::clear();
-        //     }
-        // }
 
         $cart = FacadesCart::get();
         $invoice_number = $cart['invoice_number'];
@@ -132,13 +106,30 @@ class TransactionSummary extends Component
                     'subtotal' => $item->harga_jual * $item->qty
                 ]);
             }
+            //bersihkan cart
             FacadesCart::clear();
+            //update cart ke navbar
+            $this->dispatch('updateCart');
+            //kosongkan input payment
+            $this->payment = 0;
+
+            // menyimpan transactionId di session
+            session()->put('last_transaction_id',$transaction->id);
+
+            //tampilkan nota transaksi
+            $this->dispatch(
+                'show-nota',
+                transactionId: $transaction->id,                
+                );
         }
     }
 
-    // #[Computed]
-    // public function formattedChange()
-    // {
-    //     return number_format($this->change, 0, ',', '.');
-    // }
+    public function getCartEmptyProperty()
+    {
+        return
+                count(FacadesCart::get()['products']??[]) == 0;   
+            
+    }
+
+
 }

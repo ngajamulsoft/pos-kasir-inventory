@@ -39,10 +39,15 @@
                 <span>Rp.{{ number_format($change, 0, ',', '.') }}</span>
             </div>
             
-            @if($payment < $grandTotal)
-                <button class="btn btn-success w-100 mt-3" disabled>Complete Transaction</button>
+            @if($payment < $grandTotal || $cartCount == 0)
+                <button 
+                class="btn btn-success w-100 mt-3" disabled
+                
+                >Complete Transaction</button>
             @else
-                <button wire:click="completeTransaction" class="btn btn-success w-100 mt-3">Complete Transaction</button>
+                <button wire:click="completeTransaction" class="btn btn-success w-100 mt-3"
+                @disabled($this->cartEmpty)
+                >Complete Transaction</button>
             @endif
             
 
