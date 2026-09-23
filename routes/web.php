@@ -55,7 +55,7 @@ Route::prefix('user')
 
 Route::prefix('products')
     ->name('products.')
-    ->middleware(['auth','role:superadmin|admin'])
+    ->middleware(['auth','role:superadmin'])
     ->group(function(){
         Route::resource('categories',CategoryController::class);
         Route::resource('products',ProductController::class);

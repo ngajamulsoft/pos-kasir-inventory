@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Fix conflict between Tailwind .collapse and MetisMenu/Bootstrap */
+.metismenu .collapse.in,
+.metismenu .collapse.show,
+.metismenu .collapsing,
+.metismenu ul[aria-expanded="true"],
+.collapse.show,
+.collapse.in {
+    visibility: visible !important;
+}
+

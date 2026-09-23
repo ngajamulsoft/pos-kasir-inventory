@@ -10,7 +10,7 @@
         </div>
     </div>
     @if(session('message'))
-        <div class="alert alert-{{ session('type') }} alert-dismissible fade show">
+        <div class="alert alert-{{ session('type','danger') }} alert-dismissible fade show">
             <button type="button" class="close h-100" data-dismiss="alert" aria-label="Close"><span class="mdi mdi-close"></span>
             </button>
             {{ session('message') }}

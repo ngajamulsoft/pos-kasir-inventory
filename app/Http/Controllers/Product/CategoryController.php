@@ -26,9 +26,9 @@ class CategoryController extends Controller
         try{
             if(request()->user()->hasRole(['superadmin']))
             {
-                return view('categories.create');
+                return view('products. categories.create');
             }else{
-                return redirect()->route('categories.index')->with([
+                return redirect()->route('products.categories.index')->with([
                     'message' => 'You are not authorized to access this page',
                     'type' => 'danger'
                 ]);
@@ -83,9 +83,9 @@ class CategoryController extends Controller
             if(
                 request()->user()->hasRole(['superadmin'])
             ){
-                return view('categories.edit',compact('category'));
+                return view('products.categories.edit',compact('category'));
             }else{
-                return redirect()->route('categories.index')->with([
+                return redirect()->route('products.categories.index')->with([
                     'message' => 'You are not authorized to access this page',
                     'type' => 'danger'
                 ]);

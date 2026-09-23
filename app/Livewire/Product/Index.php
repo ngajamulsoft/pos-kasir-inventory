@@ -22,6 +22,9 @@ class Index extends Component
     public $editProductId;
 
     protected $paginationTheme = 'bootstrap';
+
+
+
     public function updatedSearch()
     {
         $this->resetPage();

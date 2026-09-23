@@ -27,6 +27,10 @@ class Create extends Component
 
     public $details = [];
     public function mount(){
+        
+
+        
+
         $this->details[] = [
             'variant_id' => '',
             'harga_modal' => '',

@@ -7,6 +7,7 @@ use Livewire\Component;
 use Livewire\Attributes\On;
 class Index extends Component
 {
+
     public function render()
     {
         $variants = Variant::orderBy('name')->get();
