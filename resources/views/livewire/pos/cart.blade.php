@@ -59,7 +59,7 @@
         </button>
     </div>
     @if ($cart['products']->isNotEmpty())
-        <a href="{{ route('checkout.pembayaran.index') }}" class="btn btn-filter w-100">Proses Pembayaran</a>
+        <button wire:click="checkout" class="btn btn-filter w-100">Proses Pembayaran</button>
     @else
         <button type="button" class="btn btn-filter disabled w-100" disabled>Proses Pembayaran</button>
     @endif

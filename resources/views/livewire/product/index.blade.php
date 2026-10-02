@@ -14,7 +14,7 @@
         </div>
     </div>
     <div class="container-fluid">
-        <input wire:model.live.debounce.500ms="search" id="search" type="text" class="form-control mb-3" name="search" placeholder="Search...">
+        <input wire:model.live.debounce.300ms="search" id="search" type="text" class="form-control mb-3" name="search" placeholder="Search...">
         <div class="row justify-content-between mb-3">
             <div class="col-12 d-flex flex-column flex-md-row align-items-center justify-content-between">
                 <h2 class="page-heading">Product Management</h2>
@@ -47,16 +47,63 @@
             <div class="col-xl-12">
                 <div class="card mb-3">
                     <div class="card-body">
-                        <h5 class="card-title">Products</h5>
+                        <div class="d-flex align-items-center">
+
+                            <div class="col">
+                                <h5 class="card-title">Products</h5>
+                            </div>
+                            <div class="col">
+                                
+                                    
+                                        <div class="d-flex align-items-center justify-end mb-3">
+                                            <label for="perPage" class="me-2 fw-medium text-secondary">
+                                                Per Page
+                                            </label>
+
+                                            <select
+                                                wire:model.live = 'perPage'
+                                                 id="perPage" class="form-select form-select-sm" style="width: 80px;">
+                                                <option value="5">5</option>
+                                                <option value="10">10</option>
+                                                <option value="20">20</option>
+                                                <option value="50">50</option>
+                                                <option value="100">100</option>
+                                            </select>
+                                        </div>
+                                    
+                                
+                            </div>
+                            
+                        </div>
                         <div class="table-responsive">
                             <table class="table table-bordered table-responsive-sm">
                                 <thead>
                                     <tr>
-                                        <th>Category</th>
-                                        <th>Name</th>
-                                        <th>Aktif</th>
-                                        <th>Favorite</th>
-                                        <th>Action</th>
+                                        <th scope="col" >
+                                            Category
+                                            <button wire:click="setSortBy('category_id')" class="text-success ms-2">
+                                                <i  class="fa fa-sort"></i>
+                                            </button>
+                                        </th>
+                                        <th scope="col" >
+                                            Name
+                                            <button wire:click="setSortBy('name')" class="text-success ms-2">
+                                                <i  class="fa fa-sort"></i>
+                                            </button>
+                                        </th>
+                                        <th scope="col">
+                                            Aktif
+                                            <button wire:click="setSortBy('is_active')" class="text-success ms-2">
+                                                <i  class="fa fa-sort"></i>
+                                            </button>
+                                        </th>
+                                        <th scope="col">
+                                            Favorite
+                                            <button wire:click="setSortBy('is_favorite')" class="text-success ms-2">
+                                                <i  class="fa fa-sort"></i>
+                                            </button>
+                                        </th>
+                                        <th scope="col">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>

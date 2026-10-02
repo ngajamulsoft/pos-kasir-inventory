@@ -7,7 +7,8 @@ use App\Models\Transaction;
 use Carbon\Carbon;
 use Livewire\Component;
 use Livewire\Attributes\On;
-
+use Livewire\Attributes\Reactive;
+use Livewire\Attributes\Computed;
 class Cart extends Component
 {
     public $cart=[];
@@ -15,11 +16,17 @@ class Cart extends Component
     public $totalCart=0;
     public $discount=0;
     public $paymentMethods = 'cash';
+    #[Reactive]
+    public $tanggal;
+    
 
+    public function mount($tanggal){
 
-    public function mount(){
+        $this->tanggal = $tanggal;
+
         $this->cart = FacadesCart::get();
         $this->loadCart();
+
     }
     public function render()
     {
@@ -81,6 +88,21 @@ class Cart extends Component
         $this->paymentMethods = $method;
     }
     
-    
+    // #[On('tanggal-transaksi-updated')]
+    // public function tangalTransaksiUpdated($tanggal)
+    // {
+    //     $this->tanggal_transaksi = $tanggal;
+    // }
+
+    // #[On('tanggal-transaksi-updated')]
+    public function checkout()
+    {
+        
+        $cart = FacadesCart::get();
+        $cart['tanggal_transaksi'] = $this->tanggal;
+        
+        FacadesCart::set($cart);
+        $this->redirectRoute('checkout.pembayaran.index');
+    }
     
 }

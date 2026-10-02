@@ -7,6 +7,10 @@
                 <span>{{ $invoiceNumber }}</span>
             </div>
             <div class="summary-row">
+                <span>Tanggal Transaksi</span>
+                <span>{{ $tanggal_transaksi }}</span>
+            </div>
+            <div class="summary-row">
                 <span>Payment Method</span>
                 <span>{{ strtoupper($paymentMethods) }}</span>
             </div>

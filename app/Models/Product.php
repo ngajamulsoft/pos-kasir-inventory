@@ -21,4 +21,9 @@ class Product extends Model
     {
         return $this->hasMany(ProductDetail::class);
     }
+
+    public function scopeSearch($query, $value)
+    {
+        $query->where('name','like',"%{$value}%");
+    }
 }

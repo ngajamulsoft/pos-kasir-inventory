@@ -21,7 +21,8 @@ class TransactionSummary extends Component
     public $payment = 0;
     public $change = 0;
     public $grandTotal = 0;
-    public $visible;
+    public $tanggal_transaksi;
+    
     public function mount(){
         $cart = FacadesCart::get();
 
@@ -29,10 +30,12 @@ class TransactionSummary extends Component
             $cart['invoice_number'] = $this->generateInvoice();
             FacadesCart::set($cart);
         }
-
+        $this->tanggal_transaksi = $cart['tanggal_transaksi'];
         $this->invoiceNumber = $cart['invoice_number'];
         $this->paymentMethods = $cart['payment_method'] ?? 'cash';
         $this->calculateGrandTotal();
+
+
         
     }
     public function generateInvoice(){
@@ -65,7 +68,7 @@ class TransactionSummary extends Component
 
     public function updatedPayment($payment)
     {
-        $this->$payment = (int) $payment;
+        $this->payment = (int) $payment;
         $this->change = max(0, $this->$payment - $this->grandTotal);
 
     }
@@ -79,7 +82,7 @@ class TransactionSummary extends Component
         $dataTransaction = [
             'user_id' => Auth::id(),
             'invoice' => $invoice_number,
-            'transaction_date' => Carbon::now(),
+            'transaction_date' => $cart['tanggal_transaksi'],
             'total' => $this->grandTotal,
             'bayar' => $this->payment,
             'kembalian' => $this->change,

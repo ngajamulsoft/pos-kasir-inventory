@@ -13,43 +13,55 @@
             </div>
         
         </div>
-        <div class="col-lg-8 col-md-9 p-4">
-            <h6 class="fw-bold mb-3">Categories</h6>
-            <!-- jika dibawah md muncul -->
-            <div class="d-md-none">
-                <div class="dropdown bootstrap-select">
-                    
-                    <button type="button" class="btn dropdown-toggle btn-light w-100"
-                        data-toggle="dropdown" role="button" aria-expanded="false">
-                        Pilih Kategori
-                    </button>
-                    <ul class="dropdown-menu w-100">
-                        <li>
-                            <button wire:click="filterCategory('all')" class="dropdown-item" >All Menu</button>
-                        </li>
-                        @foreach ($categories as $category )
-                            
-                        <li>
-                            <button wire:click="filterCategory('{{ $category->name }}')" class="dropdown-item" >{{ $category->name }}</button>
-                        </li>
-                        @endforeach
-                    
+        <div class="d-flex flex-column flex-md-row">
+            <div class="col-lg-8 col-md-9 p-4">
+                <h6 class="fw-bold mb-3">Categories</h6>
+                <!-- jika dibawah md muncul -->
+                <div class="d-md-none">
+                    <div class="dropdown bootstrap-select">
                         
-                    </ul>
+                        <button type="button" class="btn dropdown-toggle btn-light w-100"
+                            data-toggle="dropdown" role="button" aria-expanded="false">
+                            Pilih Kategori
+                        </button>
+                        <ul class="dropdown-menu w-100">
+                            <li>
+                                <button wire:click="filterCategory('all')" class="dropdown-item" >All Menu</button>
+                            </li>
+                            @foreach ($categories as $category )
+                                
+                            <li>
+                                <button wire:click="filterCategory('{{ $category->name }}')" class="dropdown-item" >{{ $category->name }}</button>
+                            </li>
+                            @endforeach
+                        
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- jika md keatas muncul -->
+                <div class="d-none d-md-flex gap-2 flex-wrap mb-4">
+                    <button wire:click="filterCategory('all')"  class="{{ $selectedCategory == 'all' ? 'category-box active' : 'category-box' }}">All Menu</button>
+                    
+                    @foreach ($categories as $category )
+                        
+                    <button wire:click="filterCategory('{{ $category->name }}')"  class="{{ $selectedCategory == $category->name ? 'category-box active' : 'category-box' }}">{{ $category->name }}</button>
+                    @endforeach
+
                 </div>
             </div>
-
-            <!-- jika md keatas muncul -->
-            <div class="d-none d-md-flex gap-2 flex-wrap mb-4">
-                <button wire:click="filterCategory('all')"  class="{{ $selectedCategory == 'all' ? 'category-box active' : 'category-box' }}">All Menu</button>
+            @role('superadmin')
+            <div class="col-lg-4 col-md-3 p-4">
+                <h6 class="fw-bold mb-3">Tanggal Transaksi</h6>
+                <div class="form-group">
+                <input wire:model.live="tanggal_transaksi" type="date" class="form-control" id="input">
                 
-                @foreach ($categories as $category )
-                    
-                <button wire:click="filterCategory('{{ $category->name }}')"  class="{{ $selectedCategory == $category->name ? 'category-box active' : 'category-box' }}">{{ $category->name }}</button>
-                @endforeach
-
+              </div>
             </div>
+            @endrole
         </div>
+        
         <div class="col-lg-8 col-md-9">
             <div class="row g-3">
                 @foreach($products as $product)
@@ -98,8 +110,18 @@
         <aside class="col-lg-4 col-md-3 p-4 sticky-col" style="height:100vh; overflow-y:auto">
             <div class="invoice-panel">
                 <h6 class="fw-bold mb-3">Invoice</h6>
-                <livewire:pos.cart />
+                <livewire:pos.cart 
+                    :tanggal="$tanggal_transaksi"
+                />
             </div>
         </aside>
    </main>
 </div>
+@push('scripts')
+    <!-- calendar -->
+    <script src="{{ asset('assets/js/calendar/jquery-3.3.1.min.js') }}"></script>
+    <script src="{{ asset('assets/js/calendar/popper.min.js') }}"></script>
+    <script src="{{ asset('assets/js/calendar/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('assets/js/calendar/rome.js') }}"></script>
+    <script src="{{ asset('assets/js/calendar/main.js') }}"></script>
+@endpush

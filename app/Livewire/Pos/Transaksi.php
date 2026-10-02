@@ -8,6 +8,9 @@ use App\Models\Product;
 use App\Models\ProductDetail;
 use Livewire\Component;
 use Livewire\Attributes\On;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
+
 class Transaksi extends Component
 {
     public $search='';
@@ -16,9 +19,13 @@ class Transaksi extends Component
     public $selectedCategory = 'all';
     public $cart;
     public $cartItems=[];
+    public $tanggal_transaksi;
     // public $detailId;
     // protected $paginationTheme = 'bootstrap';
     public function mount(){
+
+        $this->tanggal_transaksi = Carbon::today()->format('Y-m-d');
+
         $this->cart = Cart::get();
         $this->cartItems;
         $this->loadCartItems();
@@ -77,5 +84,12 @@ class Transaksi extends Component
         ->toArray();
     }
 
-
+    // public function updatedTanggalTransaksi($value)
+    // {
+    // //    dd($value);
+    //     $this->dispatch(
+    //         'tanggal-transaksi-updated',
+    //         tanggal: $value
+    //     );
+    // }
 }

@@ -15,15 +15,26 @@ class Index extends Component
     #[Url(except:'')]
     public $search = '';
     public $paginate = 10;
+    public $perPage = 5;
     public $category_id = '';
     public $formVisible = false;
     public $formUpdate;
     public $selectedProduct;
     public $editProductId;
 
+    public $sortBy = 'created_at';
+    public $sortDir = 'DESC';
+
     protected $paginationTheme = 'bootstrap';
 
-
+    public function setSortBy($sortByField)
+    {
+        if($this->sortBy === $sortByField)
+            {
+                $this->sortDir = ($this->sortDir == "ASC") ? "DESC" : "ASC";
+            }
+        $this->sortBy = $sortByField;
+    }
 
     public function updatedSearch()
     {
@@ -46,13 +57,21 @@ class Index extends Component
     }
     public function render()
     {
-        $products = Product::with(['category','product_details'])
-            ->when($this->search,function($query){
-                $query->where('name','like','%'.$this->search.'%');
-            })
-            ->latest()
-            ->paginate($this->paginate);
-        return view('livewire.product.index',[
+        // ========== cara 1 ================
+        // $products = Product::with(['category','product_details'])
+        //     ->when($this->search,function($query){
+        //         $query->where('name','like','%'.$this->search.'%');
+        //     })
+        //     ->latest()
+        //     ->paginate($this->paginate);
+
+        // ========== cara 2 menggunakan scopeSearch pada Model ============
+        $products = Product::search($this->search)
+            ->orderBy($this->sortBy,$this->sortDir)
+            ->paginate($this->perPage);
+
+        return view('livewire.product.index',
+        [
             'products'=>$products,
         ]);
     }
