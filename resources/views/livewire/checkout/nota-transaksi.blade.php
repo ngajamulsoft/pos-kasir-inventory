@@ -2,7 +2,9 @@
 @if($transaction)
     
         <div class="card mt-3">
-           <div class="card-body summary-box">
+           <div class="card-body">
+            <div class="summary-box">
+
                 <h5 class="card-title d-flex justify-content-center">Nota Transaksi</h5>
                 <hr class="my-2" style="border:none; border-top:2px dashed #000;">
                 <div class="d-flex justify-content-center">
@@ -105,7 +107,8 @@
                     </div>
                 </div>
 
-           
+            </div>
+            
            </div>
         </div>
 

@@ -23,4 +23,13 @@ class Transaction extends Model
     public function transaction_details(){
         return $this->hasMany(TransactionDetail::class);
     }
+
+    public function scopeSearch($query, $value)
+    {
+        $query->where('invoice','like',"%{$value}%");
+    }
+
+    protected $casts = [
+        'transaction_date' => 'date',
+    ];
 }

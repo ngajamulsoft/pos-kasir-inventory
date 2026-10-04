@@ -35,7 +35,7 @@
             <div class="summary-row summary-total text-primary d-flex align-items-center">
                 <span>Payment (Dibayar)</span>
                 <span  class="d-flex align-items-center gap-2"> Rp.
-                    <input wire:model.live="payment" id="payment" type="number" class="form-control text-end fw-bold text-primary" placeholder="Input Payment" />
+                    <input wire:model.live.debounce.300ms="payment" id="payment" type="number" class="form-control text-end fw-bold text-primary" placeholder="Input Payment" />
                 </span>
             </div>
             <div class="summary-row summary-total text-danger">
@@ -45,7 +45,7 @@
             
             @if($payment < $grandTotal || $cartCount == 0)
                 <button 
-                class="btn btn-success w-100 mt-3" disabled
+                class="btn btn-danger w-100 mt-3" disabled
                 
                 >Complete Transaction</button>
             @else
