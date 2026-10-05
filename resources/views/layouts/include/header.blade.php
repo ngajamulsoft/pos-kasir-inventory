@@ -45,9 +45,13 @@
 
                             <div class="user-img c-pointer-x">
                                 <span class="activity active"></span>
-                                <img src="{{ $profile?->image
-                                ? asset($profile->image)
-                                : 'https://placehold.co/200x200' }}" height="40" width="40" alt="avatar">
+                                @if($profile?->image)
+                                <img src="{{ asset($profile->image) }}" height="40" width="40" alt="avatar">
+                                @else
+                                <button class="btn btn-primary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <span class="avatar-text rounded-circle fw-bold">{{ substr(auth()->user()->name, 0, 1) }}</span>
+                                </button>
+                                @endif
                             </div>
                             <div class="drop-down dropdown-profile animated flipInX">
                                 <div class="dropdown-content-body">
