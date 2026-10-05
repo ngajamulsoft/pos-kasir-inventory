@@ -159,7 +159,8 @@
                                                 type="button" 
                                                 class="btn btn-info btn-sm" 
                                                 
-                                                >Detail</button>
+                                                >Detail
+                                            </button>
 
 
                                             <button wire:click="editProduct({{ $product->id }})" class="btn btn-success btn-sm  ">Edit</button>
@@ -187,18 +188,16 @@
 
 </div>
 <!-- Modal -->
-
-<div class="modal fade" id="modalDetail">
-    <div class="modal-dialog">
+@if($selectedProduct)
+<div class="modal fade show d-block" id="modalDetail" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Detail Product</h5>
-                <button type="button" class="close" data-dismiss="modal"><span>&times;</span>
+                <button type="button" class="btn-close" wire:click="closeDetail" aria-label="Close">
                 </button>
             </div>
             <div class="modal-body">
-                @if($selectedProduct)
-                
                 <img src="{{ $selectedProduct->image ? asset($selectedProduct->image) : 'https://placehold.co/200x200' }}" class="img-fluid img-thumbnail rounded mb-3" alt="">
                     
                 <h4 class="fw-bold">Nama Produk : {{ $selectedProduct->name}}</h4>
@@ -231,22 +230,15 @@
                         </tbody>
                     </table>
                 </div>
-                @endif
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" wire:click="closeDetail">Close</button>
                 
             </div>
         </div>
     </div>
 </div>
+<div class="modal-backdrop fade show"></div>
+@endif
 {{-- End Modal --}}
-
-<script>
-document.addEventListener('livewire:init', () => {
-    Livewire.on('show-detail-modal', () => {
-        $('#modalDetail').modal('show');
-    });
-});
-</script>
 </div>

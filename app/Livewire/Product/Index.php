@@ -103,7 +103,11 @@ class Index extends Component
     public function showDetail($productId){
 
         $this->selectedProduct = Product::with(['category','product_details.variant'])->findOrFail($productId);
-        $this->dispatch('show-detail-modal');
+    }
+
+    public function closeDetail()
+    {
+        $this->selectedProduct = null;
     }
 
     public function editProduct($productId)

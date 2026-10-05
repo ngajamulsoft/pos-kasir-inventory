@@ -17,7 +17,7 @@
         
         </div>
         
-        <div class="row">
+        <div class="d-flex flex-column flex-md-row gap-3">
             <div class="col">
                 <livewire:checkout.transaction-summary />
             </div>

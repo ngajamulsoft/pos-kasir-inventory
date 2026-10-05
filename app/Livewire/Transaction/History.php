@@ -4,9 +4,13 @@ namespace App\Livewire\Transaction;
 
 use App\Models\Transaction;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Exports\TransactionsExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class History extends Component
 {
@@ -29,28 +33,7 @@ class History extends Component
     #[Layout('layouts.app')]
     public function render()
     {
-        $transactions = Transaction::search($this->search)
-            ->when($this->filterBy === 'today',function($query){
-                $query->whereDate('transaction_date',Carbon::now());
-            })
-            ->when($this->filterBy === 'this-week',function($query){
-                $query->whereBetween('transaction_date',[
-                    Carbon::now()->startOfWeek(),
-                    Carbon::now()->endOfWeek()
-                ]);
-            })
-            ->when($this->filterBy === 'last-month',function($query){
-                $lastMonth = Carbon::now()->subMonth();
-                $query->whereBetween('transaction_date', [
-                    $lastMonth->copy()->startOfMonth(),
-                    $lastMonth->copy()->endOfMonth(),
-                ]);
-            })
-            ->when($this->filterBy === 'this-month',function($query){
-                $query->whereMonth('transaction_date',Carbon::now()->month);
-            })
-            ->latest()
-            ->paginate($this->paginate);
+        $transactions = $this->filteredTransactionsQuery()->paginate($this->paginate);
         return view('livewire.transaction.history',
         [
             'transactions' => $transactions
@@ -69,5 +52,61 @@ class History extends Component
     {
         $this->showDetail = false;
         $this->selectedTransaction = null;
+    }
+
+    public function exportPdf()
+    {
+        $transactions = $this->filteredTransactionsQuery()
+            ->with(['user', 'transaction_details'])
+            ->get();
+
+        $pdf = Pdf::loadView('transactions.pdf',[
+                'transactions' => $transactions
+        ]);
+        
+        return response()->streamDownload(
+                fn() => print($pdf->output()),
+                'transactions.pdf'
+        );
+
+
+
+    }
+
+    private function filteredTransactionsQuery(): Builder
+    {
+        return Transaction::search($this->search)
+            ->when($this->filterBy === 'today', function (Builder $query) {
+                $query->whereDate('transaction_date', Carbon::today());
+            })
+            ->when($this->filterBy === 'this-week', function (Builder $query) {
+                $query->whereBetween('transaction_date', [
+                    Carbon::now()->startOfWeek(),
+                    Carbon::now()->endOfWeek(),
+                ]);
+            })
+            ->when($this->filterBy === 'last-month', function (Builder $query) {
+                $lastMonth = Carbon::now()->subMonth();
+                $query->whereBetween('transaction_date', [
+                    $lastMonth->copy()->startOfMonth(),
+                    $lastMonth->copy()->endOfMonth(),
+                ]);
+            })
+            ->when($this->filterBy === 'this-month', function (Builder $query) {
+                $thisMonth = Carbon::now();
+                $query->whereBetween('transaction_date', [
+                    $thisMonth->copy()->startOfMonth(),
+                    $thisMonth->copy()->endOfMonth(),
+                ]);
+            })
+            ->latest();
+    }
+
+    public function exportExcel()
+    {
+        return Excel::download(
+            new TransactionsExport($this->filterBy),
+            'transactions.xlsx'
+        );
     }
 }

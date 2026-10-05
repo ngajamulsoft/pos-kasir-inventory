@@ -19,9 +19,8 @@
                 <!-- jika dibawah md muncul -->
                 <div class="d-md-none">
                     <div class="dropdown bootstrap-select">
-                        
                         <button type="button" class="btn dropdown-toggle btn-light w-100"
-                            data-toggle="dropdown" role="button" aria-expanded="false">
+                            data-bs-toggle="dropdown" role="button" aria-expanded="false">
                             Pilih Kategori
                         </button>
                         <ul class="dropdown-menu w-100">
@@ -120,8 +119,7 @@
 @push('scripts')
     <!-- calendar -->
     <script src="{{ asset('assets/js/calendar/jquery-3.3.1.min.js') }}"></script>
-    <script src="{{ asset('assets/js/calendar/popper.min.js') }}"></script>
-    <script src="{{ asset('assets/js/calendar/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/js/calendar/rome.js') }}"></script>
     <script src="{{ asset('assets/js/calendar/main.js') }}"></script>
 @endpush

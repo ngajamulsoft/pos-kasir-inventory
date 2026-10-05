@@ -4,8 +4,20 @@
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="page-heading">Transaction History</h2>
             <div class="d-flex gap-2">
-                <button class="btn btn-outline-success btn-sm">Export to Excel</button>
-                <button class="btn btn-outline-danger btn-sm">Export to PDF</button>
+                <button 
+                    type="button"
+                    wire:click="exportExcel"
+                    class="btn btn-outline-success btn-sm"
+                    >
+                    Export to Excel
+                </button>
+                <button 
+                    type="button" 
+                    wire:click="exportPdf"
+                    class="btn btn-outline-danger btn-sm"
+                    >
+                    Export to PDF
+                </button>
 
             </div>
 
