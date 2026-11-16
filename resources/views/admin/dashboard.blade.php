@@ -109,10 +109,7 @@
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
                     <h5 class="mb-0 font-weight-bold">Grafik Penjualan 30 Hari Terakhir</h5>
-                    <div class="btn-group btn-group-sm" role="group">
-                        <button type="button" class="btn btn-outline-secondary active" data-chart="sales">Penjualan</button>
-                        <button type="button" class="btn btn-outline-secondary" data-chart="orders">Transaksi</button>
-                    </div>
+                    <button type="button" class="btn btn-outline-primary" data-chart="orders">Lihat Data</button>
                 </div>
                 <div class="card-body">
                     <div class="chart-container" style="height: 300px; position: relative;">
@@ -129,7 +126,6 @@
                     <h5 class="mb-0 font-weight-bold">Metode Pembayaran</h5>
                 </div>
                 <div class="card-body">
-                    <div id="paymentMethodChart" style="height: 200px;"></div>
                     <div class="mt-3">
                         @foreach($paymentMethodStats as $stat)
                             <div class="d-flex justify-content-between align-items-center mb-2">
@@ -142,6 +138,16 @@
                                              aria-valuenow="{{ $totalOrders > 0 ? ($stat->count / $totalOrders * 100) : 0 }}"
                                              aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="mt-3 pt-3 border-top">
+                        @foreach($paymentMethodStats as $stat)
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-capitalize font-weight-medium">{{ $stat->payment_method }}</span>
+                                    <span class="text-dark font-weight-bold">Rp {{ number_format($stat->total, 0, ',', '.') }}</span>
                                 </div>
                             </div>
                         @endforeach
@@ -200,22 +206,28 @@
                             </tbody>
                         </table>
                     </div>
+                    {{-- Pagination --}}
+                    @if($recentTransactions->hasPages())
+                        <div class="card-footer bg-white border-0 p-3">
+                            {{ $recentTransactions->appends(request()->except('transaksi_page'))->links('pagination::bootstrap-4') }}
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
 
-        <!-- Top Products & Alerts -->
+        <!-- Top Selling Products -->
         <div class="col-xl-4 mb-4">
-            <!-- Top Selling Products -->
             <div class="card border-0 shadow-sm mb-4 h-100">
-                <div class="card-header bg-white border-0">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
                     <h5 class="mb-0 font-weight-bold">Produk Terlaris</h5>
+                    <a href="{{ route('transaction.history') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
                 </div>
                 <div class="card-body p-0">
                     @forelse($topProducts as $index => $product)
                         <div class="border-bottom px-3 py-3 d-flex align-items-center {{ $loop->last ? 'border-0' : '' }}">
                             <div class="bg-orange-soft text-orange rounded-circle d-flex align-items-center justify-content-center mr-3" style="width: 32px; height: 32px; flex-shrink: 0;">
-                                <span class="font-weight-bold small">{{ $loop->iteration }}</span>
+                                <span class="font-weight-bold small">{{ $topProducts->firstItem() + $loop->index }}</span>
                             </div>
                             <div class="flex-grow-1 min-width-0">
                                 <h6 class="mb-0 text-truncate">{{ $product->product_name }}</h6>
@@ -228,54 +240,85 @@
                     @empty
                         <div class="text-center py-4 text-muted">Belum ada data penjualan</div>
                     @endforelse
+                    {{-- Pagination --}}
+                    @if($topProducts->hasPages())
+                        <div class="card-footer bg-white border-0 p-3">
+                            {{ $topProducts->appends(request()->except('produk_page'))->links('pagination::bootstrap-4') }}
+                        </div>
+                    @endif
                 </div>
             </div>
+        </div>
+    </div>
 
-            <!-- Stock Alerts -->
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+    <!-- Stock Alerts Card (Full Width) -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <h5 class="mb-0 font-weight-bold">Peringatan Stok</h5>
                     <div class="btn-group btn-group-sm" role="group">
-                        <button type="button" class="btn btn-outline-danger active" data-stock="low">Stok Rendah</button>
-                        <button type="button" class="btn btn-outline-danger" data-stock="out">Habis</button>
+                        <button type="button" class="btn btn-outline-warning active" data-stock="low">Stok Rendah (≤10)</button>
+                        <button type="button" class="btn btn-outline-danger" data-stock="out">Stok Habis (0)</button>
                     </div>
+                    <small class="text-muted align-self-center">* Kolom stok belum tersedia di database</small>
                 </div>
                 <div class="card-body p-0">
-                    <div id="lowStockContent">
-                        @forelse($lowStockProducts as $product)
-                            @foreach($product->product_details as $detail)
-                                <div class="border-bottom px-3 py-3 d-flex align-items-center {{ $loop->last ? 'border-0' : '' }}">
-                                    <div class="flex-grow-1 min-width-0">
-                                        <h6 class="mb-0 text-truncate">{{ $product->name }}</h6>
-                                        <small class="text-muted">{{ $detail->variant_name ?? 'Default' }}</small>
+                    <div class="row no-gutters">
+                        <!-- Low Stock -->
+                        <div class="col-md-6 border-right" id="lowStockContent">
+                            <div class="p-3">
+                                <h6 class="text-warning font-weight-bold mb-3">
+                                    <i class="fa fa-exclamation-triangle mr-1"></i> Stok Rendah
+                                </h6>
+                                @forelse($lowStockProducts as $product)
+                                    @foreach($product->product_details as $detail)
+                                        <div class="border-bottom py-3 d-flex align-items-center {{ $loop->last ? 'border-0' : '' }}">
+                                            <div class="flex-grow-1 min-width-0">
+                                                <h6 class="mb-1 text-truncate">{{ $product->name }}</h6>
+                                                <small class="text-muted">{{ $detail->variant_name ?? 'Default' }}</small>
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <span class="badge badge-pill badge-warning mr-2 px-2 py-1">Sisa: {{ $detail->stock }}</span>
+                                                <a href="#" class="btn btn-sm btn-outline-orange">Restock</a>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                @empty
+                                    <div class="text-center py-4 text-muted">
+                                        <i class="fa fa-check-circle text-success fa-2x mb-2"></i>
+                                        <p class="mb-0">Tidak ada produk stok rendah</p>
                                     </div>
-                                    <div class="d-flex align-items-center">
-                                        <span class="badge badge-pill badge-warning mr-2">Sisa: {{ $detail->stock }}</span>
-                                        <a href="#" class="btn btn-sm btn-outline-orange">Restock</a>
+                                @endforelse
+                            </div>
+                        </div>
+                        <!-- Out of Stock -->
+                        <div class="col-md-6" id="outStockContent" style="display: none;">
+                            <div class="p-3">
+                                <h6 class="text-danger font-weight-bold mb-3">
+                                    <i class="fa fa-times-circle mr-1"></i> Stok Habis
+                                </h6>
+                                @forelse($outOfStockProducts as $product)
+                                    @foreach($product->product_details as $detail)
+                                        <div class="border-bottom py-3 d-flex align-items-center {{ $loop->last ? 'border-0' : '' }}">
+                                            <div class="flex-grow-1 min-width-0">
+                                                <h6 class="mb-1 text-truncate">{{ $product->name }}</h6>
+                                                <small class="text-muted">{{ $detail->variant_name ?? 'Default' }}</small>
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <span class="badge badge-pill badge-danger mr-2 px-2 py-1">Stok Habis</span>
+                                                <a href="#" class="btn btn-sm btn-outline-orange">Restock</a>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                @empty
+                                    <div class="text-center py-4 text-muted">
+                                        <i class="fa fa-check-circle text-success fa-2x mb-2"></i>
+                                        <p class="mb-0">Tidak ada produk stok habis</p>
                                     </div>
-                                </div>
-                            @endforeach
-                        @empty
-                            <div class="text-center py-4 text-muted">Tidak ada produk stok rendah</div>
-                        @endforelse
-                    </div>
-                    <div id="outStockContent" style="display: none;">
-                        @forelse($outOfStockProducts as $product)
-                            @foreach($product->product_details as $detail)
-                                <div class="border-bottom px-3 py-3 d-flex align-items-center {{ $loop->last ? 'border-0' : '' }}">
-                                    <div class="flex-grow-1 min-width-0">
-                                        <h6 class="mb-0 text-truncate">{{ $product->name }}</h6>
-                                        <small class="text-muted">{{ $detail->variant_name ?? 'Default' }}</small>
-                                    </div>
-                                    <div class="d-flex align-items-center">
-                                        <span class="badge badge-pill badge-danger mr-2">Stok Habis</span>
-                                        <a href="#" class="btn btn-sm btn-outline-orange">Restock</a>
-                                    </div>
-                                </div>
-                            @endforeach
-                        @empty
-                            <div class="text-center py-4 text-muted">Tidak ada produk stok habis</div>
-                        @endforelse
+                                @endforelse
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

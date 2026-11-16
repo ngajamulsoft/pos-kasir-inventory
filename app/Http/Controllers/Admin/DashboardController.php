@@ -9,6 +9,8 @@ use App\Models\Category;
 use App\Models\TransactionDetail;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 class DashboardController extends Controller
 {
@@ -29,19 +31,19 @@ class DashboardController extends Controller
         $lowStockProducts = collect();
         $outOfStockProducts = collect();
 
-        $recentTransactions = Transaction::with('user', 'transaction_details')
-            ->latest('transaction_date')
-            ->limit(10)
-            ->get();
+        // Recent Transactions - paginated (5 per page)
+        $recentTransactionsQuery = Transaction::with('user', 'transaction_details')
+            ->latest('transaction_date');
+        $recentTransactions = $recentTransactionsQuery->paginate(5, ['*'], 'transaksi_page');
 
-        $topProducts = TransactionDetail::select('product_name', DB::raw('SUM(qty) as total_qty'), DB::raw('SUM(subtotal) as total_revenue'))
+        // Top Products - paginated (5 per page)
+        $topProductsQuery = TransactionDetail::select('product_name', DB::raw('SUM(qty) as total_qty'), DB::raw('SUM(subtotal) as total_revenue'))
             ->whereHas('transaction', function($q) use ($startOfMonth) {
                 $q->where('transaction_date', '>=', $startOfMonth);
             })
             ->groupBy('product_name')
-            ->orderByDesc('total_qty')
-            ->limit(5)
-            ->get();
+            ->orderByDesc('total_qty');
+        $topProducts = $topProductsQuery->paginate(5, ['*'], 'produk_page');
 
         $dailySales = Transaction::select(
             DB::raw('DATE(transaction_date) as date'),
