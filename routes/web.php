@@ -16,6 +16,7 @@ use App\Http\Controllers\pos\TransaksiController;
 use App\Http\Controllers\Product\CategoryController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Product\VariantController;
+use App\Livewire\Inventory\Supplier;
 use App\Livewire\Transaction\History;
 use Illuminate\Support\Facades\Route;
 
@@ -98,4 +99,13 @@ Route::prefix('transaction')
     ->middleware(['auth','role:superadmin|admin'])
     ->group(function(){
         Route::get('/history',History::class)->name('history');
+    });
+
+Route::prefix('inventory')
+    ->name('inventory.')
+    ->middleware(['auth','role:superadmin'])
+    ->group(function(){
+        Route::get('/supplier',Supplier::class)->name('supplier');
+        Route::get('/supplier/create',Supplier::class)->name('supplier.create');
+        Route::get('/supplier/edit/{id}',Supplier::class)->name('supplier.edit');
     });

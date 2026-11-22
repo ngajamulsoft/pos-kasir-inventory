@@ -37,24 +37,15 @@
                     <li><a href="{{ route('pos.transaksi.index') }}" aria-expanded="false"><i class="fa fa-diamond"></i><span class="nav-text">Transaksi</span></a></li>
                     <li><a href="{{ route('transaction.history') }}" aria-expanded="false"><i class="fa fa-puzzle-piece"></i><span class="nav-text">History</span></a></li>
                     
-                    <li class="nav-label">Forms</li>
-                    <li><a href="forms.html" aria-expanded="false"><i class="fa fa-cog"></i><span class="nav-text">Forms</span></a></li>
-                    <li class="nav-label">Table</li>
-                    <li><a href="tables.html" aria-expanded="false"><i class="fa fa-briefcase"></i><span class="nav-text">Table</span></a></li>
-                    <li><a class="has-arrow" href="javascript:void(0)" aria-expanded="false"><i class="fa fa-globe"></i><span class="nav-text">Pages</span></a>
+                    <li class="nav-label">Inventory management</li>
+                    
+                    <li><a class="has-arrow" href="javascript:void(0)" aria-expanded="false"><i class="fa fa-globe"></i><span class="nav-text">Inventory</span></a>
                         <ul aria-expanded="false">
-                            <li><a href="page-login.html">Login</a></li>
-                            <li><a href="page-register.html">Register</a></li>
-                            <li><a href="page-user-lock.html">Lock Screen</a></li>
-                            <li><a class="has-arrow" href="javascript:void(0)" aria-expanded="false">Erorr</a>
-                                <ul aria-expanded="false" class="collapse">
-                                    <li><a href="page-error-400.html">Erorr 400</a></li>
-                                    <li><a href="page-error-403.html">Erorr 403</a></li>
-                                    <li><a href="page-error-404.html">Erorr 404</a></li>
-                                    <li><a href="page-error-500.html">Erorr 500</a></li>
-                                    <li><a href="page-error-503.html">Erorr 503</a></li>
-                                </ul>
-                            </li>
+                            <li><a href="page-login.html">Raw Materials</a></li>
+                            <li><a href="{{ route('inventory.supplier') }}">Suppliers</a></li>
+                            <li><a href="page-user-lock.html">Stock</a></li>
+                            <li><a href="page-user-lock.html">Purchasing</a></li>
+                            
                         </ul>
                     </li>
 
