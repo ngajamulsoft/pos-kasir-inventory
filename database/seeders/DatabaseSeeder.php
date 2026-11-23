@@ -22,5 +22,6 @@ class DatabaseSeeder extends Seeder
         $this->call(ImageSliderSeeder::class);
         $this->call(FooterSeeder::class);
         $this->call(SupplierSeeder::class);
+        $this->call(RawMaterialSeeder::class);
     }
 }

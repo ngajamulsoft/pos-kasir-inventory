@@ -101,4 +101,9 @@ class Supplier extends Component
         Toast::success($this, $this->supplierId ? 'Supplier updated successfully.' : 'Supplier created successfully.');
         $this->closeForm();
     }
+    
+    public function updatedSearch()
+    {
+        $this->resetPage(); // Reset ke halaman 1 saat search berubah
+    }
 }

@@ -16,6 +16,7 @@ use App\Http\Controllers\pos\TransaksiController;
 use App\Http\Controllers\Product\CategoryController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Product\VariantController;
+use App\Livewire\Inventory\RawMaterial;
 use App\Livewire\Inventory\Supplier;
 use App\Livewire\Transaction\History;
 use Illuminate\Support\Facades\Route;
@@ -108,4 +109,9 @@ Route::prefix('inventory')
         Route::get('/supplier',Supplier::class)->name('supplier');
         Route::get('/supplier/create',Supplier::class)->name('supplier.create');
         Route::get('/supplier/edit/{id}',Supplier::class)->name('supplier.edit');
+
+        Route::get('/raw-materials',RawMaterial::class)->name('raw_materials');
+        Route::get('/raw-materials/create',RawMaterial::class)->name('raw_materials.create');
+        Route::get('/raw-materials/edit/{id}',RawMaterial::class)->name('raw_materials.edit');
+
     });

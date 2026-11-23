@@ -17,6 +17,6 @@
             })
         "
     >
-        <i class="fa fa-trash"></i>
+        <i class="fa fa-trash fa-fw"></i>
     </button>
 </div>

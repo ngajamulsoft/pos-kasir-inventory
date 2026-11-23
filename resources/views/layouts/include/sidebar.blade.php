@@ -41,9 +41,8 @@
                     
                     <li><a class="has-arrow" href="javascript:void(0)" aria-expanded="false"><i class="fa fa-globe"></i><span class="nav-text">Inventory</span></a>
                         <ul aria-expanded="false">
-                            <li><a href="page-login.html">Raw Materials</a></li>
+                            <li><a href="{{ route('inventory.raw_materials') }}">Raw Materials</a></li>
                             <li><a href="{{ route('inventory.supplier') }}">Suppliers</a></li>
-                            <li><a href="page-user-lock.html">Stock</a></li>
                             <li><a href="page-user-lock.html">Purchasing</a></li>
                             
                         </ul>
