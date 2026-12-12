@@ -36,4 +36,9 @@ class RawMaterial extends Model
           ->orWhere('code', 'like', "%{$value}%");
         });
     }
+
+    public function purchaseItems()
+    {
+        return $this->hasMany(PurchaseItem::class);
+    }
 }

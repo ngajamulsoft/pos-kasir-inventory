@@ -35,7 +35,9 @@
             <div class="summary-row summary-total text-primary d-flex align-items-center">
                 <span>Payment (Dibayar)</span>
                 <span  class="d-flex align-items-center gap-2"> Rp.
-                    <input wire:model.live.debounce.300ms="payment" id="payment" type="number" class="form-control text-end fw-bold text-primary" placeholder="Input Payment" />
+                    <input wire:model.live.debounce.300ms="payment" id="payment" type="number" class="form-control text-end fw-bold text-primary" placeholder="Input Payment" 
+                    @disabled($this->cartEmpty)
+                    />
                 </span>
             </div>
             <div class="summary-row summary-total text-danger">

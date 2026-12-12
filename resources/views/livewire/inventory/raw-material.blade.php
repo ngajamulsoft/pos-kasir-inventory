@@ -103,7 +103,7 @@
                 <div class="modal-body">
                     @if($mode === 'detail')
                         {{-- DETAIL MODE (READ-ONLY) --}}
-                        <dl class="row mb-3">
+                        <dl class="row gy-2 mb-3">
                             <dt class="col-sm-3">Kode</dt>
                             <dd class="col-sm-9">{{ strtoupper($code) }}</dd>
 
@@ -139,7 +139,13 @@
                             </dd>
 
                             <dt class="col-sm-3">Catatan</dt>
-                            <dd class="col-sm-9">{{ $notes ?: '<span class="text-muted">-</span>' }}</dd>
+                            <dd class="col-sm-9">
+                                @if ($notes)
+                                    {{ $notes }}
+                                @else
+                                    <span> - </span>
+                                @endif
+                            </dd>
                         </dl>
                     @else
                         {{-- CREATE / EDIT MODE (FORM) --}}

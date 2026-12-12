@@ -43,7 +43,7 @@
                         <ul aria-expanded="false">
                             <li><a href="{{ route('inventory.raw_materials') }}">Raw Materials</a></li>
                             <li><a href="{{ route('inventory.supplier') }}">Suppliers</a></li>
-                            <li><a href="page-user-lock.html">Purchasing</a></li>
+                            <li><a href="{{ route('inventory.purchases') }}">Purchasing</a></li>
                             
                         </ul>
                     </li>

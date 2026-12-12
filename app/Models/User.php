@@ -70,4 +70,8 @@ class User extends Authenticatable implements LaratrustUser, JWTSubject
     public function transactions(){
         return $this->hasMany(Transaction::class);
     }
+
+    public function purchases(){
+        return $this->hasMany(Purchase::class);
+    }
 }

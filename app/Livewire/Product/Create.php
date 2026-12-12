@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Product;
 
+use App\Helpers\Toast;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductDetail;
@@ -111,6 +112,7 @@ class Create extends Component
 
         if ($variants->duplicates()->isNotEmpty()) {
             $this->addError('details', 'Variant tidak boleh sama.');
+            Toast::error($this, 'Variant tidak boleh sama.');
             return;
         }
         DB::transaction(function(){

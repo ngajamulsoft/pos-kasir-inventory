@@ -12,4 +12,9 @@ class Supplier extends Model
     {
         $query->where('name','like',"%{$value}%");
     }
+
+    public function purchases()
+    {
+        return $this->hasMany(Purchase::class);
+    }
 }
