@@ -16,7 +16,6 @@ class Purchase extends Model
     ];
     public static $PAYMENT = [
         'cash' => 'Cash',
-        'qris' => 'QRIS',
         'transfer' => 'Transfer',
         'credit' => 'Credit'
     ];

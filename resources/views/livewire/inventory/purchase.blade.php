@@ -87,10 +87,10 @@
 
     <!-- Modal -->
     @if($showModal)
-        <div class="modal-backdrop fade show" wire:click="closeModal" wire:keydown.escape="closeModal">
+        <div class="modal-backdrop fade show" wire:click="closeModal">
         </div>
     
-        <div class="modal fade show d-block" tabindex="-1">
+        <div class="modal fade show d-block" tabindex="-1" wire:keydown.escape.window="closeModal">
             <div class="modal-dialog modal-lg modal-dialog-scrollable">
                 <div class="modal-content">
                     {{-- Header --}}
@@ -122,7 +122,7 @@
                                 <dd class="col-sm-9">
                                     {{ $purchase_date ? \Carbon\Carbon::parse($purchase_date)->format('d M Y') : '-' }}
                                 </dd>
-
+                                
                                 <dt class="col-sm-3">Payment Method :</dt>
                                 <dd class="col-sm-9">
                                     <span class="badge bg-info">{{ $payment_methods }}</span>
@@ -130,17 +130,17 @@
 
                                 <dt class="col-sm-3">Status : </dt>
                                 <dd class="col-sm-9">
-                                    @if ($statuses === 'paid')
+                                    @if ($status === 'paid')
                                         <span class="badge bg-success">Paid</span>
-                                    @elseif ($statuses === 'unpaid')
+                                    @elseif ($status === 'unpaid')
                                         <span class="badge bg-danger">Unpaid</span>
-                                    @elseif ($statuses === 'partial')
+                                    @elseif ($status === 'partial')
                                         <span class="badge bg-warning">Partial</span>
                                     @endif
                                 </dd>
 
                                 <dt class="col-sm-3">Total : </dt>
-                                <dd class="col-sm-9">Rp {{ number_format($purchase->total, 0, ',', '.') }}</dd>
+                                <dd class="col-sm-9">Rp {{ number_format($total, 0, ',', '.') }}</dd>
                             
                                 <dt class="col-sm-3">Catatan</dt>
                                 <dd class="col-sm-9">
@@ -151,13 +151,61 @@
                                     @endif
                                 </dd>
                             </dl>
+                            
+                            <div class="row">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-responsive-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Bahan</th>
+                                                    <th>Quantity</th>
+                                                    <th>Unit Price</th>
+                                                    <th>Subtotal</th>
+                                                    
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach($purchaseItems as $item)
+                                                <tr>
+                                                    <td>
+                                                        
+                                                        {{ $item['raw_material_name'] }}
+                                                    </td>
+                                                    <td>
+                                                        {{ $item['quantity'] }}
+
+                                                    </td>
+                                                    <td>
+                                                        
+                                                        Rp {{ number_format($item['unit_price'], 0, ',', '.') }}
+                                                    </td>
+                                                    <td>
+                                                        Rp {{ number_format($item['subtotal'], 0, ',', '.') }}
+
+                                                    </td>
+
+                                                </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
                         @else
                             {{-- CREATE / EDIT MODE (FORM) --}}
-                            <form wire:submit.prevent="store">
+                            <form id="purchase-form"
+                            @if($mode === 'create')
+                                wire:submit.prevent="store"
+                            @elseif($mode === 'edit')
+                                wire:submit.prevent="update({{ $purchaseId }})"
+                            @endif
+                            
+                            >
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
                                         <label for="number" class="form-label">PO Number <span class="text-danger">*</span></label>
-                                        <input type="text" wire:model="number" class="form-control" readonly >
+                                        <input type="text" wire:model="number" class="form-control" 
+                                        readonly >
                                     
                                     </div>
 
@@ -329,7 +377,7 @@
                             </button>
                         @else
                             <button type="button" class="btn btn-secondary" wire:click="closeModal">Batal</button>
-                            <button type="submit" wire:click="store" class="btn btn-primary">
+                            <button type="submit" form="purchase-form" class="btn btn-primary">
                                 @if($mode === 'create')
                                     <i class="fa fa-save me-1"></i> Simpan
                                 @else
