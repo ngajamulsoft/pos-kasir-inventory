@@ -12,7 +12,8 @@ class Purchase extends Model
     public static $STATUS = [
         'paid' => 'Lunas',
         'unpaid' => 'Belum Lunas',
-        'partial' => 'Sebagian'
+        'partial' => 'Sebagian',
+        'canceled' => 'Dibatalkan'
     ];
     public static $PAYMENT = [
         'cash' => 'Cash',
@@ -59,5 +60,11 @@ class Purchase extends Model
     public function purchaseItems()
     {
         return $this->hasMany(PurchaseItem::class);
+    }
+
+    public function stockMovements()
+    {
+        return $this->morphMany(StockMovement::class, 'reference')
+                    ->where('reference_type', 'purchase');
     }
 }

@@ -48,8 +48,11 @@
                                     <span class="badge bg-success">Paid</span>
                                 @elseif ($purchase->status === 'unpaid')
                                     <span class="badge bg-danger">Unpaid</span>
+                                
                                 @elseif ($purchase->status === 'partial')
                                     <span class="badge bg-warning">Partial</span>
+                                @else
+                                    <span class="badge bg-danger">Canceled</span>
                                 @endif
                             </td>
                             <td class="text-center">
@@ -134,6 +137,8 @@
                                         <span class="badge bg-success">Paid</span>
                                     @elseif ($status === 'unpaid')
                                         <span class="badge bg-danger">Unpaid</span>
+                                    @elseif ($status === 'canceled')
+                                        <span class="badge bg-danger">Canceled</span>
                                     @elseif ($status === 'partial')
                                         <span class="badge bg-warning">Partial</span>
                                     @endif

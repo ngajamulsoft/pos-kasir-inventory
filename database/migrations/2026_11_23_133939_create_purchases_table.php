@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('supplier_name');
             $table->date('purchase_date');
             $table->enum('payment_method', ['cash', 'transfer', 'credit'])->default('cash');
-            $table->enum('status', ['paid', 'unpaid', 'partial'])->default('paid');
+            $table->enum('status', ['paid', 'unpaid', 'partial', 'canceled'])->default('paid');
             $table->decimal('total', 15, 2);
             $table->text('notes')->nullable();
             $table->unsignedBigInteger('user_id');

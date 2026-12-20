@@ -356,8 +356,10 @@ class Purchase extends Component
 
             ]);
 
-            // Hapus item pembelian lama
-            $purchase->purchaseItems()->delete();
+            // Hapus item pembelian lama melalui model events
+            foreach ($purchase->purchaseItems()->get() as $oldItem) {
+                $oldItem->delete();
+            }
         
 
             // Tambahkan item pembelian baru
@@ -376,7 +378,7 @@ class Purchase extends Component
         });
     }
 
-    public function delete($id)
+    public function delete  ($id)
     {
         $purchase = ModelPurchase::findOrFail($id);
         $purchase->delete();
