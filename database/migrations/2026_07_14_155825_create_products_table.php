@@ -19,7 +19,7 @@ return new class extends Migration
             $table->boolean('is_favorite')->default(false);
             $table->boolean('is_active')->default(true);
             $table->string('image')->nullable();
-            $table->foreignId('category_id')->nullable()->constrained()->onDelete('set null');
+            $table->foreignId('category_id')->nullable()->constrained()->onDelete('restrict');
             $table->timestamps();
         });
     }

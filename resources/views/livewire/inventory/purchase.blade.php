@@ -8,7 +8,8 @@
     </div>
     <div class="card mb-3">
         <div class="card-body">
-            <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 mb-3">
+            {{-- judul dan search input --}}
+            <div class="d-flex flex-column flex-md-row align-items-center justify-content-between mb-3">
 
                 <div class="d-flex w-100 w-md-auto">
                     <h5 class="card-title">Purchase List</h5>
@@ -20,6 +21,18 @@
                     
                 </div>
             </div>
+            {{-- menammbahkan filter today, this week, this month --}}
+
+            <div class="d-flex flex-column flex-md-row justify-content-end mb-3">
+                <select wire:model.live="filterBy" class="form-select w-auto" aria-label="Default select example">
+                    <option value="">Select Filter</option>
+                    <option value="today" >Today</option>
+                    <option value="this-week">This Week</option>
+                    <option value="this-month">This Month</option>
+                    <option value="all">All</option>
+                </select>
+            </div>
+
             <div class="table-responsive">
                 <table class="table table-bordered table-responsive-sm">
                     <thead>
@@ -76,8 +89,8 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="5" class="text-center text-muted py-4">
-                                Purchase tidak ditemukan
+                            <td colspan="7" class="text-center">
+                                <span class="text-primary">Purchase tidak ditemukan</span>
                             </td>
                         </tr>
                         @endforelse
@@ -323,7 +336,8 @@
                                                     <td>
                                                         <div class="input-group">
 
-                                                            <input type="number" 
+                                                            <input type="number"
+                                                            step="any" min="0"
                                                             wire:model.live="purchaseItems.{{ $index }}.quantity" 
                                                             class="form-control @error('purchaseItems.'.$index.'.quantity') 
                                                             is-invalid @enderror" placeholder="Quantity">

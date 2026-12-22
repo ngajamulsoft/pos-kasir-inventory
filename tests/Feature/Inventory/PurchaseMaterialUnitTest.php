@@ -86,6 +86,9 @@ class PurchaseMaterialUnitTest extends TestCase
             'stock_after' => 15,
         ]);
 
-        $this->assertCount(1, StockMovement::all());
+        $movement = StockMovement::first();
+        $this->assertNotNull($movement);
+        $this->assertSame($purchase->id, $movement->purchase->id);
+        $this->assertCount(1, $purchase->stockMovements()->get());
     }
 }

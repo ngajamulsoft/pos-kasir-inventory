@@ -26,7 +26,7 @@ class CategoryController extends Controller
         try{
             if(request()->user()->hasRole(['superadmin']))
             {
-                return view('products. categories.create');
+                return view('categories.create');
             }else{
                 return redirect()->route('products.categories.index')->with([
                     'message' => 'You are not authorized to access this page',
@@ -132,10 +132,18 @@ class CategoryController extends Controller
         try{
             if(request()->user()->hasRole(['superadmin'])){
                 $category = Category::findOrFail($id);
+                if ($category->products()->exists()) {
+                    return redirect()->route('products.categories.index')->with([
+                        'message' => 'Kategori masih digunakan oleh produk.',
+                        'type' => 'danger',
+                    ]);
+                }
+
                 $category->delete();
+
                 return redirect()->route('products.categories.index')->with([
-                    'message'=>'Category deleted successfully',
-                    'type'=>'success'
+                    'message' => 'Category deleted successfully',
+                    'type' => 'success',
                 ]);
             }else{
                 return redirect()->route('products.categories.index')->with([

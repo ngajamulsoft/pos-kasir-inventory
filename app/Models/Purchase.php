@@ -64,7 +64,7 @@ class Purchase extends Model
 
     public function stockMovements()
     {
-        return $this->morphMany(StockMovement::class, 'reference')
-                    ->where('reference_type', 'purchase');
+        return $this->hasMany(StockMovement::class, 'reference_id')
+                    ->where('stock_movements.reference_type', 'purchase');
     }
 }

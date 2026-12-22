@@ -18,6 +18,7 @@ use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Product\VariantController;
 use App\Livewire\Inventory\Purchase;
 use App\Livewire\Inventory\RawMaterial;
+use App\Livewire\Inventory\StockMovement;
 use App\Livewire\Inventory\Supplier;
 use App\Livewire\Transaction\History;
 use Illuminate\Support\Facades\Route;
@@ -116,5 +117,5 @@ Route::prefix('inventory')
         Route::get('/raw-materials/edit/{id}',RawMaterial::class)->name('raw_materials.edit');
 
         Route::get('/purchases',Purchase::class)->name('purchases');
-
+        Route::get('/stock-movements',StockMovement::class)->name('stock_movements');
     });

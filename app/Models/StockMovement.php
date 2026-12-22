@@ -27,6 +27,24 @@ class StockMovement extends Model
         'stock_after' => 'decimal:2',
     ];
 
+    public static $reference_type = [
+        'purchase' => 'Pembelian',
+        'purchase_return' => 'Retur Pembelian',
+        'production' => 'Produksi',
+        'production_return' => 'Retur Produksi',
+        'adjustment' => 'Penyesuaian',
+        'opening' => 'Stok Awal',
+        'waste' => 'Limbah',
+        'sale' => 'Penjualan',
+        'usage' => 'Pemakaian',
+    ];
+
+
+    public function getReferenceTypeLabelAttribute(): string
+    {
+        return self::$reference_type[$this->reference_type] ?? '-';
+    }
+    
     public function rawMaterial(){
         return $this->belongsTo(RawMaterial::class);
     }
@@ -36,12 +54,16 @@ class StockMovement extends Model
     }
 
     public function purchase(){
-        return $this->belongsTo(Purchase::class, 'reference_id')->where('reference_type', 'purchase');
+        return $this->belongsTo(Purchase::class, 'reference_id');
     }
 
     // helper untuk UI
     public function getDirectionAttribute(){
         return $this->quantity >=0 ? 'in' : 'out';
+    }
+
+    public function getDirectionClassAttribute(){
+        return $this->quantity >=0 ? 'success' : 'danger';
     }
     
     public function getAbsQuantityAttribute(){

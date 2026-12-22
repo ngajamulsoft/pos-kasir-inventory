@@ -44,7 +44,7 @@
                             <li><a href="{{ route('inventory.raw_materials') }}">Raw Materials</a></li>
                             <li><a href="{{ route('inventory.supplier') }}">Suppliers</a></li>
                             <li><a href="{{ route('inventory.purchases') }}">Purchasing</a></li>
-                            
+                            <li><a href="{{ route('inventory.stock_movements') }}">Stock Movement</a></li>   
                         </ul>
                     </li>
 

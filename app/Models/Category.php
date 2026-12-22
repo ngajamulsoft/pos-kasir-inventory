@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 class Category extends Model
 {
-    use SoftDeletes;
     protected $fillable = [
         'name', 'slug'
     ];
@@ -19,4 +18,6 @@ class Category extends Model
     {
         return $this->hasMany(Product::class);
     }
+
+    
 }

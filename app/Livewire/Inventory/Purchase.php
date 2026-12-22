@@ -11,6 +11,7 @@ use App\Models\Supplier;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Builder;
 
 #[Layout('layouts.app')]
 class Purchase extends Component
@@ -33,6 +34,7 @@ class Purchase extends Component
 
     // table
     use WithPagination;
+    public $filterBy = 'this-month';
     public $search = '';
     public $paginate = 10;
     protected $paginationTheme = 'bootstrap';
@@ -52,6 +54,7 @@ class Purchase extends Component
             'unit' => '',
         ];
         
+        $this->filterBy = 'this-month';
 
     }
 
@@ -120,7 +123,7 @@ class Purchase extends Component
     public function render()
     {
         return view('livewire.inventory.purchase', [
-            'purchases' => $this->getPurchases()->paginate($this->paginate),
+            'purchases' => $this->filteredPurchaseQuery()->paginate($this->paginate),
             'suppliers' => Supplier::where('is_active', true)
                 ->orderBy('name')
                 ->get(['id', 'name']), // ← Langsung kirim, jangan simpan ke $this->suppliers
@@ -385,5 +388,29 @@ class Purchase extends Component
         Toast::success($this, 'Data pembelian berhasil dihapus.');
     }
 
-
+    private function filteredPurchaseQuery(): Builder
+    {
+        return ModelPurchase::search($this->search)
+            ->when($this->filterBy === 'today', function (Builder $query) {
+                $query->whereDate('purchase_date', Carbon::today());
+            })
+            ->when($this->filterBy === 'this-week', function (Builder $query) {
+                $query->whereBetween('purchase_date', [
+                    Carbon::now()->startOfWeek(),
+                    Carbon::now()->endOfWeek(),
+                ]);
+            })
+            
+            ->when($this->filterBy === 'this-month', function (Builder $query) {
+                $thisMonth = Carbon::now();
+                $query->whereBetween('purchase_date', [
+                    $thisMonth->copy()->startOfMonth(),
+                    $thisMonth->copy()->endOfMonth(),
+                ]);
+            })
+            ->when($this->filterBy === 'all', function (Builder $query) {
+                // Tidak ada filter tambahan, ambil semua data
+            })
+            ->latest();
+    }
 }
