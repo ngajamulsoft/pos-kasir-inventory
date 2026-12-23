@@ -76,7 +76,14 @@
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
                             <p class="text-success mb-1 small">Total Masuk</p>
-                            <h3 class="mb-0 font-weight-bold text-dark">Rp. xxxxx </h3>
+                            <h3 class="mb-0 font-weight-bold text-dark">Rp. {{ number_format(
+                                $movements
+                                    ->where('direction', 'in')
+                                    ->sum(fn($movement) => abs($movement->quantity) * $movement->unit_price),
+                                0,
+                                ',',
+                                '.'
+                            ) }} </h3>
                         </div>
                         <div class="stat-icon bg-orange-soft text-orange rounded-circle d-flex align-items-center justify-content-center">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="text-success">
@@ -103,7 +110,14 @@
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
                             <p class="text-danger mb-1 small">Total Keluar</p>
-                            <h3 class="mb-0 font-weight-bold text-dark">Rp. xxxxx </h3>
+                            <h3 class="mb-0 font-weight-bold text-dark">Rp. {{ number_format(
+                                $movements
+                                    ->where('direction', 'out')
+                                    ->sum(fn($movement) => abs($movement->quantity) * $movement->unit_price),
+                                0,
+                                ',',
+                                '.'
+                            ) }} </h3>
                         </div>
                         <div class="stat-icon bg-orange-soft text-orange rounded-circle d-flex align-items-center justify-content-center">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="text-danger">
@@ -131,7 +145,7 @@
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div>
                             <p class="text-primary mb-1 small">Jumlah Transaksi</p>
-                            <h3 class="mb-0 font-weight-bold text-dark">xx kali </h3>
+                            <h3 class="mb-0 font-weight-bold text-dark">{{ count($movements) }} kali </h3>
                         </div>
                         <div class="stat-icon bg-orange-soft text-orange rounded-circle d-flex align-items-center justify-content-center">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="text-primary">
@@ -149,7 +163,7 @@
                         </div>
                     </div>
                     <div class="d-flex justify-content-center">
-                        <span class="text-primary small">xx Masuk | xx Keluar</span>
+                        <span class="text-primary small">{{ $movements->where('direction','in')->count() }} Masuk | {{ $movements->where('direction','out')->count() }} Keluar</span>
                     </div>
                     
                 </div>
@@ -163,7 +177,10 @@
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div>
                             <p class="text-warning mb-1 small">Bahan Stok Menipis</p>
-                            <h3 class="mb-0 font-weight-bold text-dark">xx Bahan </h3>
+                            <h3 class="mb-0 font-weight-bold text-dark">{{
+                                
+                            \App\Models\RawMaterial::lowStock()->count()
+                            }} Bahan </h3>
                         </div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="text-warning">
                             <path d="M0 0h24v24H0z" fill="none" />
@@ -230,7 +247,7 @@
                                 <td>
                                     Rp.{{ number_format($movement->unit_price),0,',','.' }}
                                 </td>
-                                <td>Rp.{{ number_format($movement->quantity * $movement->unit_price),0,',','.' }}</td>
+                                <td>Rp.{{ number_format($movement->abs_quantity * $movement->unit_price),0,',','.' }}</td>
                                 <td>{{ $movement->reference_type_label }}</td>
                                 <td>{{ $movement->user->name }}</td>
                             </tr>

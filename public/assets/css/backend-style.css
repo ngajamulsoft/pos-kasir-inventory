@@ -7,6 +7,9 @@
     --border-light: #EDEDF2;
     --yellow:#FFCC00;
 }
+.content-body {
+    background-color: #e9ecef;
+}
 .topbar{
     background: #fff;
     border-bottom: 1px solid var(--border-light);
